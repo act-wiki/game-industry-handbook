@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gemini 4、GPT-6、Claude 5 三家 12 个型号的命名规则、能力档位对照，以及游戏研发与运营场景的选型建议。">
+<title>2026 大模型选型：三大家族代号与游戏团队用法</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#f5f2ec;color:#252a2e;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:#32677c;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid #26716b;outline-offset:2px}
+strong{font-weight:700}
+em.hl{font-style:normal;background:linear-gradient(transparent 60%,#d8e8e3 60%)}
+
+/* ---------- 布局 ---------- */
+.shell{display:grid;grid-template-columns:220px minmax(0,900px);gap:42px;max-width:1240px;margin:auto;padding:48px 35px 72px}
+main{min-width:0}
+
+/* ---------- 左栏 ---------- */
+.rail{position:sticky;top:28px;height:calc(100vh - 56px);overflow:auto;font-size:13px}
+.rail .brand{font-size:23px;font-weight:700;line-height:1.5;letter-spacing:2px;padding-bottom:22px;border-bottom:1px solid #d1ccc1}
+.rail .brand small{display:block;font-size:12px;font-weight:400;letter-spacing:1px;margin-top:5px;color:#6a747b}
+.rail nav{margin-top:16px}
+.rail nav a{display:block;margin:3px 0;padding:8px 12px;color:#57616a;border-left:3px solid transparent;transition:background .15s,color .15s}
+.rail nav a::before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #aab5b9;border-radius:50%;margin-right:10px;vertical-align:middle}
+.rail nav a.visited::before{background:#6d9292;border-color:#6d9292}
+.rail nav a.active{background:#e2ecea;color:#174d4d;border-left-color:#26716b;font-weight:700;text-decoration:none}
+.rail nav a.active::before{background:#26716b;border-color:#26716b;box-shadow:0 0 0 3px #26716b19}
+.reading-status{margin-top:24px;padding:16px 12px;border-top:1px solid #d5dad7}
+.progress-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#61716e}
+.progress-line strong{font-variant-numeric:tabular-nums;color:#26716b}
+.progress-track{height:4px;border-radius:3px;background:#dbe3de;margin:10px 0;overflow:hidden}
+.progress-fill{width:0;height:100%;background:#26716b}
+.current-case{font-size:12px;line-height:1.7;color:#6a7679;overflow-wrap:anywhere}
+.rail .backlink{display:inline-block;margin-top:18px;font-size:12px;color:#6a747b;border-bottom:1px solid #d1ccc1}
+.rail .backlink:hover{color:#26716b;border-color:#26716b;text-decoration:none}
+
+/* ---------- 移动端顶部细进度条 ---------- */
+.top-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#dbe3de;z-index:50;display:none}
+.top-progress>div{height:100%;width:0;background:#26716b}
+
+/* ---------- 头图 ---------- */
+.hero{padding:0 0 35px;margin-bottom:38px;border-bottom:3px solid #344954}
+.eyebrow{color:#65777f;font-size:12px;letter-spacing:3px}
+.hero h1{font-weight:700;font-size:48px;line-height:1.5;letter-spacing:3px;margin:18px 0 20px;color:#252a2e}
+.hero h1 strong{font-weight:700;color:#1f5e59}
+.hero .lead{font-size:18px;line-height:1.9;margin:22px 0;color:#3f515b;max-width:46em}
+.hero p{margin:14px 0;color:#4c565b}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;padding-top:16px;border-top:1px solid #d3d9d7;font-size:12.5px;color:#788087}
+.meta b{color:#39454f;font-weight:700}
+
+/* ---------- 指标卡 ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+.stat{background:#fffdf9;border-top:5px solid #8fa6aa;padding:13px 14px 15px}
+.stat.accent{border-top-color:#c0573f}
+.stat .s-label{font-size:12px;line-height:1.5;color:#65777f}
+.stat .s-value{font-size:30px;font-weight:700;line-height:1.2;margin:6px 0 3px;color:#26343e;font-variant-numeric:tabular-nums}
+.stat .s-value span{font-size:14px;font-weight:600;color:#6a747b;margin-left:1px}
+.stat.accent .s-value{color:#a8402c}
+.stat .s-foot{font-size:11.5px;color:#788087}
+
+/* ---------- 主体 ---------- */
+section.content-section{padding:0 0 32px;scroll-margin-top:24px}
+h2{font-size:25px;line-height:1.5;color:#263e49;padding:18px 0 12px;border-bottom:1px solid #c8ced0;margin:40px 0 22px}
+h2 .no{color:#26716b;font-weight:700;margin-right:12px;font-variant-numeric:tabular-nums}
+h3{font-size:19px;line-height:1.65;margin:32px 0 13px;font-weight:700;color:#26343e}
+p{margin:14px 0}
+.lead-in{color:#4c565b}
+.small{font-size:13px;color:#6a747b}
+
+/* ---------- 表格 ---------- */
+.table-wrap{overflow-x:auto;margin:20px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65}
+caption{caption-side:top;text-align:left;font-size:12.5px;color:#6a747b;padding-bottom:9px;line-height:1.6}
+th{text-align:left;font-weight:700;font-size:12.5px;letter-spacing:.4px;color:#4d5c63;padding:0 12px 9px 0;border-bottom:2px solid #a9b6b9;white-space:nowrap;vertical-align:bottom}
+td{padding:11px 12px 11px 0;border-bottom:1px solid #dde2e0;vertical-align:top}
+td:last-child,th:last-child{padding-left:14px;padding-right:0}
+tbody tr:hover td{background:#faf8f2}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:13.5px}
+th.num{text-align:right}
+td.name{font-weight:700;white-space:nowrap;color:#2b3b42}
+.sub{display:block;font-size:11.5px;color:#788087;font-weight:400;margin-top:2px;white-space:nowrap}
+
+/* ---------- 徽章 ---------- */
+.badge{display:inline-block;font-size:11.5px;line-height:1.65;padding:1px 8px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b-data{color:#276756;background:#dcece6}
+.b-est{color:#34547a;background:#e6edf6}
+.b-warn{color:#9a493d;background:#f1ded8}
+.b-plain{color:#5b666c;background:#e9e7e0}
+
+/* ---------- 提示块 ---------- */
+.note{font-size:13.5px;background:#e9eef0;padding:16px 20px;color:#4b5a60;border-radius:2px;margin:22px 0}
+.note .n-t{display:block;font-size:11.5px;letter-spacing:1.5px;font-weight:700;color:#4d6b74;margin-bottom:5px}
+.note b{color:#252a2e}
+.terms{background:#fffdf8;border-left:4px solid #b09a71;margin:24px 0;padding:15px 24px;font-size:14px;color:#4c565b}
+.terms b{color:#252a2e}
+.terms .n-t{display:block;font-size:11.5px;letter-spacing:1.5px;font-weight:700;color:#8a744a;margin-bottom:6px}
+
+/* ---------- 案例卡 ---------- */
+.case{--accent:#56769c;--tint:#e6edf6;background:#fffdf9;border:1px solid #d6dce0;border-left:7px solid var(--accent);padding:22px 26px;margin:26px 0 30px;box-shadow:0 2px 7px #263e4908;scroll-margin-top:20px}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 13px;border-bottom:1px solid #dce0e2}
+.case-badge{font-size:14px;line-height:1.6;font-weight:700;color:var(--accent);background:var(--tint);padding:4px 12px;border:1px solid var(--accent);border-radius:4px}
+.case-number{font-size:12.5px;letter-spacing:1px;color:#75808a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.case h3{margin:16px 0 12px;font-size:21px}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 14px;margin:8px 0 12px;font-size:14px}
+.kv dt{color:#788087}
+.kv dd{margin:0;color:#2b3b42}
+.case p{margin:10px 0;font-size:14.5px;color:#4c565b}
+.case p:last-child{margin-bottom:0}
+
+/* ---------- 误读列表 ---------- */
+ol.mis{margin:16px 0 0;padding:0;list-style:none;counter-reset:m}
+ol.mis li{counter-increment:m;position:relative;padding:14px 0 14px 48px;border-bottom:1px solid #dde2e0;font-size:14.5px;color:#4c565b}
+ol.mis li:last-child{border-bottom:none}
+ol.mis li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:15px;font-family:"Cascadia Mono",Consolas,monospace;font-size:12px;color:#a8402c;border:1px solid #d8b3a8;padding:0 5px;line-height:1.6}
+ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
+
+/* ---------- 参考 ---------- */
+.sources{font-size:13px;line-height:1.9;color:#4c565b;margin:0;padding-left:20px}
+.sources li{margin-bottom:5px}
+.sources a{overflow-wrap:anywhere}
+.foot{border-top:1px solid #c8d0cd;margin-top:44px;padding:20px 0 4px;font-size:12.5px;line-height:1.95;color:#718079}
+.foot p{margin:5px 0}
+.foot a{color:#32677c;text-decoration:none;border-bottom:1px solid #c8d0cd}
+.foot a:hover{color:#26716b;border-color:#26716b;text-decoration:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:980px){
+  .top-progress{display:block}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 20px 56px}
+  .rail{position:static;height:auto;overflow:visible}
+  .rail .brand{font-size:19px;padding-bottom:12px;letter-spacing:1px}
+  .rail nav{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:12px}
+  .rail nav a{margin:0;padding:5px 10px;border:1px solid #d5dad7;border-radius:999px;font-size:12px}
+  .rail nav a::before{display:none}
+  .rail nav a.active{border-color:#26716b}
+  .rail nav a.visited{color:#446b68}
+  .reading-status{margin-top:14px;padding:12px 0;border-top:none}
+  .current-case{display:none}
+  .hero{padding-top:8px}
+  .hero h1{font-size:30px;letter-spacing:1px}
+  .hero .lead{font-size:16.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:last-child{grid-column:1/-1}
+  .case{padding:18px 16px;border-left-width:6px}
+  .case h3{font-size:19px}
+  .kv{grid-template-columns:1fr}
+  .kv dt{font-size:12px;color:#8a949a}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat:last-child{grid-column:auto}
+  .hero h1{font-size:27px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  .rail,.top-progress{display:none}
+  .shell{display:block;max-width:none;padding:0}
+  section.content-section{break-inside:auto}
+  h2,h3{break-after:avoid}
+  .case,.note,.terms{break-inside:avoid;box-shadow:none}
+  .hero{border-bottom-width:2px}
+  .hero h1{font-size:25pt}
+  a{color:inherit;text-decoration:none}
+  thead{display:table-header-group}
+  .case-badge,.badge,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ---------- 通用列表与徽章（供新文章复用） ---------- */
+.content-section ul{margin:10px 0 18px;padding-left:1.25em;list-style:square}
+.content-section ul li{margin-bottom:6px}
+.content-section ul li::marker{color:#26716b}
+.content-section .note ol.mis{margin-top:6px}
+.badge.b-high{background:#fdecea;color:#b3261e}
+.badge.b-mid{background:#fff4e0;color:#a35a00}
+.badge.b-low{background:#e8f5ec;color:#1e7a3d}
+.case.v-google{--accent:#26716b;--tint:#e2ecea}
+.case.v-openai{--accent:#56769c;--tint:#e6edf6}
+.case.v-anthropic{--accent:#c0573f;--tint:#faeee9}
+</style>
+</head>
+<body>
+
+<div class="top-progress" aria-hidden="true"><div id="topFill"></div></div>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="brand">AI 模型选型<small>2026 · AI Tooling Brief</small></div>
+    <nav aria-label="文章目录">
+      <a href="#introduction" data-section="introduction" data-label="导语">导语</a>
+      <a href="#s1" data-section="s1" data-label="01 一条结论">01 一条结论</a>
+      <a href="#s2" data-section="s2" data-label="02 命名规则">02 命名规则</a>
+      <a href="#s3" data-section="s3" data-label="03 定位象限">03 定位象限</a>
+      <a href="#s4" data-section="s4" data-label="04 型号档案">04 型号档案</a>
+      <a href="#s5" data-section="s5" data-label="05 场景选型">05 场景选型</a>
+      <a href="#s6" data-section="s6" data-label="06 游戏团队用法">06 游戏团队用法</a>
+      <a href="#s7" data-section="s7" data-label="07 来源">07 来源</a>
+    </nav>
+    <div class="reading-status">
+      <div class="progress-line"><span id="readingPosition">导语</span><strong id="readingPercent">0%</strong></div>
+      <div id="readingBar" class="progress-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="readingFill" class="progress-fill"></div></div>
+      <div id="casePosition" class="current-case" hidden></div>
+    </div>
+    <a class="backlink" href="../../">← 全部文章</a>
+  </aside>
+
+  <main>
+
+    <!-- ================= 导语 ================= -->
+    <header id="introduction" class="hero content-section">
+      <div class="eyebrow">AI TOOLING BRIEF · 2026</div>
+      <h1>三家大模型怎么选，<br><strong>写给游戏团队</strong></h1>
+      <p class="lead">Gemini 4、GPT-6、Claude 5 三家 12 个型号的档位对照，以及策划、程序、美术、本地化、运营场景下怎么选。</p>
+      <p>到 2026 年 11 月，三家主力模型家族已经脱离早期混杂的后缀数字，各自形成了固定的命名体系：Google 用<strong>化学元素</strong>标定算力密度，OpenAI 用<strong>天体星辰</strong>统一对话与推理，Anthropic 用<strong>文学体裁</strong>区分思考体量。</p>
+
+      <div class="meta">
+        <div><b>数据时点</b>　2026 年 11 月</div>
+        <div><b>覆盖范围</b>　Google · OpenAI · Anthropic 共 12 个型号</div>
+        <div><b>主要来源</b>　各家官方发布页与文档</div>
+        <div><b>判断说明</b>　象限与场景推荐属于编辑判断</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="s-label">覆盖型号<br>三大阵营</div>
+          <div class="s-value">12<span>个</span></div>
+          <div class="s-foot">每家各 4 个主力层级</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">能力档位<br>跨平台对齐</div>
+          <div class="s-value">4<span>档</span></div>
+          <div class="s-foot">超旗舰到轻量执行</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">命名体系<br>风格分化</div>
+          <div class="s-value">3<span>套</span></div>
+          <div class="s-foot">元素 / 星辰 / 文体</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">游戏场景<br>研运拆解</div>
+          <div class="s-value">7<span>类</span></div>
+          <div class="s-foot">策划程序美术运营全覆盖</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">轻量输入价<br>GPT-6 Luna API</div>
+          <div class="s-value">$0.10<span>/ M</span></div>
+          <div class="s-foot">1M 上下文成 4/5.5 标配</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="n-t">READ THIS FIRST</span>
+        模型阵容与 API 价格更新很快，本文全部型号、能力参数与定价按 <b>2026 年 11 月</b> 的公开资料核实整理；文中的定位象限、场景对照与游戏团队用法属于编辑判断，不代表跑分成绩。
+      </div>
+    </header>
+
+    <!-- ================= 01 ================= -->
+    <section id="s1" class="content-section">
+      <h2><span class="no">01</span>一条结论：先认档位，再认代号</h2>
+
+      <p><em class="hl">换平台选模型时先对齐四层能力档位，再看各家具体代号，比记版本号更不容易踩坑。</em>三家虽然命名隐喻不同，但产品线都拆成了从重装攻坚到高频普惠的四级结构。</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 1　三家同档位横向对照（2026 年 11 月公开定位）</caption>
+          <thead>
+            <tr><th style="width:150px">能力档位</th><th>Google Gemini 4</th><th>OpenAI GPT-6</th><th>Anthropic Claude 5</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">超旗舰 / 重装攻坚<span class="sub">极难科研 · 顶层架构</span></td>
+              <td><b>Gemini 4 Carbon（碳）</b><br><span class="small">最重算力密度，专攻超长程推理、安全审计与科学计算。</span></td>
+              <td><b>GPT-6 Astra（星辰）</b><br><span class="small">ChatGPT Pro 顶配，承载高难度数学、跨仓库工程与多步 Agent。</span></td>
+              <td><b>Claude Fable 5.2（寓言）</b><br><span class="small">位于 Opus 之上的高阶推理模型；另有受限验证分支 Mythos 5.2。</span></td>
+            </tr>
+            <tr>
+              <td class="name">主力旗舰 / 复杂开发<span class="sub">核心编程 · 规划审查</span></td>
+              <td><b>Gemini 4 Neon（氖）</b><br><span class="small">复杂编程 Agent 与分析主力，支持至 <code>xhigh</code> 思考档位。</span></td>
+              <td><b>GPT-6 Sol（太阳）</b><br><span class="small">Plus / Business 与 Codex 主力，成本显著低于 Astra。</span></td>
+              <td><b>Claude Opus 5.5（巨著）</b><br><span class="small">官方定位的日常复杂开发与长程 Agent 编码主力旗舰。</span></td>
+            </tr>
+            <tr>
+              <td class="name">均衡 / 专项特化<span class="sub">高性价比 · 专项优解</span></td>
+              <td><b>Gemini 4 Argon（氩）</b><br><span class="small">较早期高能效推理档；API 仍可用，部分应用端由 Neon 接替。</span></td>
+              <td><b>GPT-6.1 Terra（大地）</b><br><span class="small">多模态视觉推理、浏览器/桌面操控与自然写作特化档。</span></td>
+              <td><b>Claude Sonnet 5.5（十四行诗）</b><br><span class="small">速度与质量平衡的生产主力，适合日常代码、文档与高频 Agent。</span></td>
+            </tr>
+            <tr>
+              <td class="name">极速轻量 / 普惠执行<span class="sub">高频工具 · 批量任务</span></td>
+              <td><b>Gemini 4 Hydrogen（氢）</b><br><span class="small">前代 Flash 继任者，提供免费 API 限额与极快响应，适合执行器。</span></td>
+              <td><b>GPT-6 Luna（月亮）</b><br><span class="small">Free / Go 档位主力，API 输入约 $0.10 / M，适合高吞吐任务。</span></td>
+              <td><b>Claude Haiku 5.5（俳句）</b><br><span class="small">低价高速小模型，支持 1M 上下文与可调 <code>effort</code> 档位。</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section id="s2" class="content-section">
+      <h2><span class="no">02</span>三套命名规则与新老代号对照</h2>
+
+      <div class="terms">
+        <span class="n-t">三家命名逻辑</span>
+        <b>Google（化学元素）：</b>用元素轻重与特性映射「推理密度 vs 速度成本」——从 1 号最轻元素 Hydrogen（氢），到平衡高亮的 Neon（氖）、过渡的 Argon（氩），再到高密度的 Carbon（碳）。<br>
+        <b>OpenAI（天体星辰）：</b>合并早期的 o 系列推理分支，以 Astra（星辰）、Sol（太阳）、Terra（大地）、Luna（月亮）分层，再在交互中切换 Instant / Thinking / Pro 深度档位。<br>
+        <b>Anthropic（文学体裁）：</b>延续按篇幅与思考深度递增的体裁阶梯——Haiku（俳句）→ Sonnet（十四行诗）→ Opus（巨著）→ Fable（寓言）。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 2　旧代号到 2026 年新体系对应（来源：各家发布文档）</caption>
+          <thead>
+            <tr><th style="width:128px">阵营</th><th>2024–2025 旧习惯</th><th>2026 年新体系</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">Google</td>
+              <td><code>Flash</code> 系列<br><code>Pro</code> 系列<br>生图分支</td>
+              <td><code>Flash</code> → <b>Gemini 4 Hydrogen（氢）</b>；<code>Pro</code> 拆分为 <b>Neon（主力）</b> 与 <b>Carbon（重装）</b>；图像生成与编辑专有模型为 <b>Nano Banana 2</b>（Gemini 3.1 Flash Image）。</td>
+            </tr>
+            <tr>
+              <td class="name">OpenAI</td>
+              <td><code>o1 / o3 / o4-mini</code><br><code>GPT-4o / GPT-5.x</code><br><code>mini / nano</code></td>
+              <td>独立推理线并入 GPT-6 的 <b>Instant / Thinking / Pro</b> 思考模式；通用与旗舰演进为 <b>Astra / Sol / Terra</b>；轻量档对应 <b>Luna（月亮）</b>。</td>
+            </tr>
+            <tr>
+              <td class="name">Anthropic</td>
+              <td><code>Haiku / Sonnet / Opus</code><br>200K 上下文</td>
+              <td>经典三层迭代至 <b>5.5</b> 系列；向上新增超旗舰 <b>Fable 5.2</b> 与安全特供分支 <b>Mythos 5.2</b>；5.5 全系统一 <b>1M 上下文</b>并支持自适应思考 <code>effort</code> 调节。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section id="s3" class="content-section">
+      <h2><span class="no">03</span>定位象限：推理上限与速度成本</h2>
+
+      <p>把原本的二维坐标拆解为四象限对照表，方便快速判断每个型号在「复杂推理上限」与「响应速度 / 成本」之间的取舍位置。</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 3　12 个型号的四象限相对定位 <span class="badge b-plain">编辑判断</span></caption>
+          <thead>
+            <tr><th>型号</th><th>阵营</th><th>所在象限</th><th>推理上限（相对）</th><th>速度与成本优势（相对）</th><th>备注</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="name">Claude Fable 5.2</td><td>Anthropic</td><td>重装深度区</td><td>极高</td><td>低（高消耗）</td><td>位于 Opus 之上，面向极难开放问题</td></tr>
+            <tr><td class="name">GPT-6 Astra</td><td>OpenAI</td><td>重装深度区</td><td>极高</td><td>低（高消耗）</td><td>ChatGPT Pro 顶配，标准输入约 $10 / M</td></tr>
+            <tr><td class="name">Gemini 4 Carbon</td><td>Google</td><td>重装深度区</td><td>极高</td><td>低</td><td>长周期科学推理与安全审计主力</td></tr>
+            <tr><td class="name">Claude Opus 5.5</td><td>Anthropic</td><td>重装深度区</td><td>高</td><td>中偏低</td><td>靠近中线位置，兼顾日常大型代码库工程</td></tr>
+            <tr><td class="name">Gemini 4 Neon</td><td>Google</td><td>全能主力区</td><td>高</td><td>中偏高</td><td>编程与分析甜点主力，支持 <code>xhigh</code></td></tr>
+            <tr><td class="name">GPT-6 Sol</td><td>OpenAI</td><td>全能主力区</td><td>高</td><td>中偏高</td><td>Plus / Codex 主力，约为 Astra 单价五分之一</td></tr>
+            <tr><td class="name">Claude Sonnet 5.5</td><td>Anthropic</td><td>全能主力区</td><td>中高</td><td>高</td><td>日常编码与文档生成的均衡主力</td></tr>
+            <tr><td class="name">GPT-6.1 Terra</td><td>OpenAI</td><td>全能主力区</td><td>中</td><td>高</td><td>贴近横线位置，偏向视觉理解与桌面操控效率</td></tr>
+            <tr><td class="name">Gemini 4 Hydrogen</td><td>Google</td><td>高频普惠区</td><td>中</td><td>极高</td><td>前代 Flash 继任者，适合高速子任务</td></tr>
+            <tr><td class="name">Claude Haiku 5.5</td><td>Anthropic</td><td>高频普惠区</td><td>中偏低</td><td>极高</td><td>首个支持自适应 <code>effort</code> 调节的 Haiku</td></tr>
+            <tr><td class="name">GPT-6 Luna</td><td>OpenAI</td><td>高频普惠区</td><td>基础</td><td>极高</td><td>API 输入约 $0.10 / M，大吞吐首选</td></tr>
+            <tr><td class="name">Gemini 4 Argon</td><td>Google</td><td>过渡 / 特定工作流</td><td>中高</td><td>中偏低</td><td>API 仍可用；部分应用端由 Neon 接替</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small">说明：象限归属与相对强弱基于各家官方档位定位及价格梯度整理，属于编辑判断，不代表第三方基准跑分结果。</p>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section id="s4" class="content-section">
+      <h2><span class="no">04</span>十二个型号深度档案</h2>
+
+      <p>以下按 Google、OpenAI、Anthropic 三大阵营逐一列出 12 个型号的代号含义、定位、适用任务与使用边界。</p>
+
+      <article class="case v-google">
+        <div class="case-top">
+          <span class="case-badge">Google · 超旗舰 / 深度验证</span>
+          <span class="case-number">型号 01 / 12</span>
+        </div>
+        <h3>Gemini 4 Carbon（碳）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>碳是构成金刚石与生命骨架的核心元素，象征高算力密度与结构可靠性。</dd>
+          <dt>核心定位</dt><dd>Google 最重型的深度推理模型，支持 1M 上下文与 <code>low / medium / high</code> 思考档位。</dd>
+          <dt>适合任务</dt><dd>容错率极低的底层系统设计、网络安全漏洞审计（SEC-bench 等场景）与长周期科学推理。</dd>
+        </dl>
+        <p><b>边界：</b>单次响应较慢且消耗大，不适合高频简单交互或日常批量处理。</p>
+      </article>
+
+      <article class="case v-google">
+        <div class="case-top">
+          <span class="case-badge">Google · 主力旗舰 / 编程分析</span>
+          <span class="case-number">型号 02 / 12</span>
+        </div>
+        <h3>Gemini 4 Neon（氖）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>高亮度惰性气体，代表敏锐、稳定且均衡的综合输出表现。</dd>
+          <dt>核心定位</dt><dd>Gemini 4 阵营的平衡主力，专为复杂编程 Agent 与分析工作流优化，支持 <code>xhigh</code> 思考档位，已接入 Google Antigravity 生态。</dd>
+          <dt>适合任务</dt><dd>中大型项目全栈开发、复杂 Bug 排查、跨文件方案设计与技术评审。</dd>
+        </dl>
+        <p><b>边界：</b>API 单价（$3.00 / $15.00 每百万 tokens）高于 Hydrogen，简单跑腿步骤应下放给轻量档。</p>
+      </article>
+
+      <article class="case v-google">
+        <div class="case-top">
+          <span class="case-badge">Google · 过渡档 / 高能效推理</span>
+          <span class="case-number">型号 03 / 12</span>
+        </div>
+        <h3>Gemini 4 Argon（氩）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>大气中稳定的惰性气体，寓意省资源、稳输出的推理路径。</dd>
+          <dt>核心定位</dt><dd>早期推出的高能效推理版本，支持 1M 上下文，仅限付费 API 层级；截至 2026 年 11 月 Gemini API 仍保留支持，但部分消费端与 Pro 订阅场景已逐步由 Neon 接替。</dd>
+          <dt>适合任务</dt><dd>已经围绕 Argon 提示词与多轮推理调优完毕的存量工作流。</dd>
+        </dl>
+        <p><b>边界：</b>新项目官方迁移指南建议直接采用 Gemini 4 Neon 或 Carbon，不必从头绑定 Argon。</p>
+      </article>
+
+      <article class="case v-google">
+        <div class="case-top">
+          <span class="case-badge">Google · 极速轻量 / 普惠执行</span>
+          <span class="case-number">型号 04 / 12</span>
+        </div>
+        <h3>Gemini 4 Hydrogen（氢）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>元素周期表 1 号最轻元素，象征轻盈、极速响应与普惠覆盖。</dd>
+          <dt>核心定位</dt><dd>前代 Flash 系列的继任者，提供带速率限制的免费 API 层级，保留 1M 上下文与最高 <code>xhigh</code> 思考调节能力。</dd>
+          <dt>适合任务</dt><dd>日常改代码、跑测试、写单测、高频子 Agent 并行执行与常规多轮问答。</dd>
+        </dl>
+        <p><b>边界：</b>极高模糊度的跨模块架构决策仍应交给 Neon 或 Carbon 先定方案。</p>
+      </article>
+
+      <article class="case v-openai">
+        <div class="case-top">
+          <span class="case-badge">OpenAI · 超旗舰 / 顶配推理</span>
+          <span class="case-number">型号 05 / 12</span>
+        </div>
+        <h3>GPT-6 Astra（星辰）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>源自拉丁语「星辰」，代表触及最高智力上限的旗舰定位。</dd>
+          <dt>核心定位</dt><dd>OpenAI 最高端通用与推理旗舰（ChatGPT Pro 顶配可用），承载高难度数学、端到端软件工程与长链条自主 Agent。</dd>
+          <dt>适合任务</dt><dd>复杂算法推导、跨仓库系统重构、需要高深度研究的多步骤任务。</dd>
+        </dl>
+        <p><b>边界：</b>API 成本处于阵营最高档（约 $8–10 输入 / $40–50 输出每百万 tokens），常规业务直接用性价比偏低。</p>
+      </article>
+
+      <article class="case v-openai">
+        <div class="case-top">
+          <span class="case-badge">OpenAI · 主力旗舰 / 全能核心</span>
+          <span class="case-number">型号 06 / 12</span>
+        </div>
+        <h3>GPT-6 Sol（太阳）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>意为「太阳」，代表产品体系居中发光、驱动日常运转的核心主力。</dd>
+          <dt>核心定位</dt><dd>ChatGPT Plus / Business 主力与 Codex 高阶编程引擎，以明显低于 Astra 的成本提供接近旗舰的推理与代码能力。</dd>
+          <dt>适合任务</dt><dd>日常专业软件开发、多来源策略文档编写、规模化应用 Agent。</dd>
+        </dl>
+        <p><b>边界：</b>批量低复杂度分类或纯视觉表单录入交给 Luna 或 Terra 会更划算。</p>
+      </article>
+
+      <article class="case v-openai">
+        <div class="case-top">
+          <span class="case-badge">OpenAI · 专项特化 / 视觉与操控</span>
+          <span class="case-number">型号 07 / 12</span>
+        </div>
+        <h3>GPT-6.1 Terra（大地）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>意为「大地」，象征面向真实界面的脚踏实地交互。</dd>
+          <dt>核心定位</dt><dd>专为多模态视觉推理、浏览器/桌面操控（Computer Use）与自然写作优化的中端高效型号，支持 6 档思考力度（含 <code>none</code>）。</dd>
+          <dt>适合任务</dt><dd>看图审核 UI、解析图纸表格、自动填表与跨软件办公自动化。</dd>
+        </dl>
+        <p><b>边界：</b>官方定位聚焦视觉与操控，超重度纯数学/算法科研推导仍需让位给 Sol 或 Astra。</p>
+      </article>
+
+      <article class="case v-openai">
+        <div class="case-top">
+          <span class="case-badge">OpenAI · 极速轻量 / 大规模并发</span>
+          <span class="case-number">型号 08 / 12</span>
+        </div>
+        <h3>GPT-6 Luna（月亮）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>意为「月亮」，象征轻盈常伴、低能耗与广泛可达。</dd>
+          <dt>核心定位</dt><dd>Free / Go 订阅档位主力与超低价 API 引擎（约 $0.10 输入 / $0.50 输出每百万 tokens），面向大吞吐与低延迟响应。</dd>
+          <dt>适合任务</dt><dd>海量文本分类、结构化字段抽取、格式转换与轻量级客服脚本。</dd>
+        </dl>
+        <p><b>边界：</b>长程推理深度有限，未加校验直接用于事实核查时幻觉风险高于高阶型号。</p>
+      </article>
+
+      <article class="case v-anthropic">
+        <div class="case-top">
+          <span class="case-badge">Anthropic · 超旗舰 / 顶层顾问</span>
+          <span class="case-number">型号 09 / 12</span>
+        </div>
+        <h3>Claude Fable 5.2（寓言）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>Fable（寓言）象征凝练深刻智慧的叙事；另有高敏安全与生命科学专属分支 Mythos 5.2（神话）。</dd>
+          <dt>核心定位</dt><dd>位于 Opus 之上的高阶推理模型，面向长周期 Agent 编排、复杂数理问题与高模糊度决策。</dd>
+          <dt>适合任务</dt><dd>Opus 高档位仍卡壳的极端疑难 Bug、顶层系统架构咨询与多 Agent 顶层顾问。</dd>
+        </dl>
+        <p><b>边界：</b>同系 Mythos 5.2 仅通过网络安全验证等专属计划受限开放，普通商业开发无法直接调用。</p>
+      </article>
+
+      <article class="case v-anthropic">
+        <div class="case-top">
+          <span class="case-badge">Anthropic · 主力旗舰 / 复杂 Agent</span>
+          <span class="case-number">型号 10 / 12</span>
+        </div>
+        <h3>Claude Opus 5.5（巨著）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>Opus 意为「宏篇巨著/代表作」，象征体系化的大工程能力。</dd>
+          <dt>核心定位</dt><dd>Anthropic 官方定位的复杂开发日常主力旗舰，支持 1M 上下文与自适应思考（默认 <code>medium</code> effort），面向长程自主编码与桌面操控。</dd>
+          <dt>适合任务</dt><dd>复杂项目规划与代码审查、跨文件深度重构、长链条自主排错。</dd>
+        </dl>
+        <p><b>边界：</b>相比 Sonnet 5.5 与 Haiku 5.5 单价与延迟仍偏高，高频流水线任务没必要全量调用。</p>
+      </article>
+
+      <article class="case v-anthropic">
+        <div class="case-top">
+          <span class="case-badge">Anthropic · 甜点主力 / 生产优选</span>
+          <span class="case-number">型号 11 / 12</span>
+        </div>
+        <h3>Claude Sonnet 5.5（十四行诗）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>Sonnet（十四行诗）讲求格律与精炼之美，象征结构严谨与速度均衡。</dd>
+          <dt>核心定位</dt><dd>定位为 Opus 5.5 的高速低耗互补主力，支持 1M 上下文与自适应思考（默认 <code>high</code> effort），专攻日常编程、文档生成与长时视觉理解。</dd>
+          <dt>适合任务</dt><dd>日常功能迭代、前端页面与技术文档撰写、高频交互式编程工作流。</dd>
+        </dl>
+        <p><b>边界：</b>遇到涉及几十个文件联动的超长程重构时，仍可交由 Opus 5.5 负责规划与兜底。</p>
+      </article>
+
+      <article class="case v-anthropic">
+        <div class="case-top">
+          <span class="case-badge">Anthropic · 极速轻量 / 实时路由</span>
+          <span class="case-number">型号 12 / 12</span>
+        </div>
+        <h3>Claude Haiku 5.5（俳句）</h3>
+        <dl class="kv">
+          <dt>代号寓意</dt><dd>Haiku（俳句）是三行极简诗体，象征短平快与高吞吐。</dd>
+          <dt>核心定位</dt><dd>Claude 家族最便宜最快的小模型，支持 1M 上下文与多档可调 <code>effort</code>（默认保留跨轮 thinking blocks 缓存）。</dd>
+          <dt>适合任务</dt><dd>意图路由、实时客服、数据清洗提取以及高并发子 Agent 执行。</dd>
+        </dl>
+        <p><b>边界：</b>高 <code>effort</code> 会增加输出思考 tokens，低延迟路由场景应主动下调思考档位。</p>
+      </article>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section id="s5" class="content-section">
+      <h2><span class="no">05</span>按通用场景选型</h2>
+
+      <p>在实际工作流里，同一个团队往往按任务类型混用不同档位，而不是全天只开一个模型。</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 4　五类通用开发与办公场景推荐 <span class="badge b-plain">编辑判断</span></caption>
+          <thead>
+            <tr><th style="width:168px">场景</th><th>Google Gemini 4</th><th>OpenAI GPT-6</th><th>Anthropic Claude 5</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">极难架构 / 科研攻坚</td>
+              <td><b>Carbon</b><br><span class="small">算力密度最高，适合严密长程验证与安全分析。</span></td>
+              <td><b>Astra</b><br><span class="small">系列智力上限，偏重硬核数学与复杂工程。</span></td>
+              <td><b>Fable 5.2</b><br><span class="small">超越 Opus 的高阶推理档，专治高模糊度难题。</span></td>
+            </tr>
+            <tr>
+              <td class="name">日常主力编程 / Agent</td>
+              <td><b>Neon</b><br><span class="small">专为编程 Agent 优化，支持 <code>xhigh</code> 思考档位。</span></td>
+              <td><b>Sol</b><br><span class="small">Plus 与 Codex 核心引擎，成本远低于 Astra。</span></td>
+              <td><b>Opus 5.5</b><br><span class="small">长程自主编码与大型代码库重构主力旗舰。</span></td>
+            </tr>
+            <tr>
+              <td class="name">高频执行 / 跑测试</td>
+              <td><b>Hydrogen</b><br><span class="small">极速且提供免费 API 层级，适合拆解子任务。</span></td>
+              <td><b>Luna</b><br><span class="small">输入约 $0.10 / M，大批量自动化执行成本极低。</span></td>
+              <td><b>Haiku 5.5</b><br><span class="small">高速小模型且支持调 <code>effort</code>，适合高频子 Agent。</span></td>
+            </tr>
+            <tr>
+              <td class="name">界面理解 / 办公写作</td>
+              <td><b>Neon</b><br><span class="small">1M 大上下文多模态扎实，兼顾代码与结构化输出。</span></td>
+              <td><b>GPT-6.1 Terra</b><br><span class="small">专精视觉推理、桌面/网页操控与自然写作。</span></td>
+              <td><b>Sonnet 5.5</b><br><span class="small">速度与写作质量均衡，日常文档与前端开发常用。</span></td>
+            </tr>
+            <tr>
+              <td class="name">多 Agent 高性价比分工</td>
+              <td><b>Neon + Hydrogen</b><br><span class="small">Neon 定方案与审查，Hydrogen 负责读写与跑测试。</span></td>
+              <td><b>Sol + Luna</b><br><span class="small">Sol 做主控规划，Luna 承担海量抽取与单步脚本。</span></td>
+              <td><b>Opus / Sonnet + Haiku</b><br><span class="small">主力档做规划，Haiku 配合提示词缓存跑并行子任务。</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section id="s6" class="content-section">
+      <h2><span class="no">06</span>游戏团队怎么选：七类研运场景</h2>
+
+      <p>把通用能力档位落到游戏研发、本地化与线上运营的具体工位上，核心原则是<strong>让贵模型做一次性决策，让便宜模型跑高并发流水线</strong>。</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 5　游戏研发与运营场景选型建议 <span class="badge b-plain">编辑判断</span></caption>
+          <thead>
+            <tr><th style="width:154px">游戏业务场景</th><th style="width:136px">建议档位</th><th>三家对应型号</th><th>注意事项</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">策划文档与数值表审阅</td>
+              <td>主力旗舰 / 均衡档</td>
+              <td>Neon · Sol · Opus 5.5 / Sonnet 5.5</td>
+              <td>利用 1M 大上下文一次读入系统设定与关联数值表；跨系统平衡推演时把思考档位调高。</td>
+            </tr>
+            <tr>
+              <td class="name">引擎与工具链代码</td>
+              <td>主力旗舰（疑难切超旗舰）</td>
+              <td>Neon · Sol · Opus 5.5（攻坚用 Carbon / Astra / Fable）</td>
+              <td>在 UE 5.8 等支持 <a href="../2026-ue5-development-guide/#s8">Unreal MCP</a> 的编辑器环境里，用主力档拆解方案，把批量改资产属性和跑自动化检查卸给轻量档。</td>
+            </tr>
+            <tr>
+              <td class="name">美术参考与 UI 截图审阅</td>
+              <td>视觉特化 / 均衡档</td>
+              <td>Neon · GPT-6.1 Terra · Sonnet 5.5</td>
+              <td>Terra 针对 UI 截图、图纸与界面操作做过专项优化；若需直接生成或修改参考图，可配套 Google 的 Nano Banana 2。</td>
+            </tr>
+            <tr>
+              <td class="name">本地化与剧情文案</td>
+              <td>均衡 / 专项特化</td>
+              <td>Neon · GPT-6.1 Terra · Sonnet 5.5</td>
+              <td>务必先挂载专有名词表、UI 字符长度限制与角色口吻约束，避免翻译腔和文本框爆框。</td>
+            </tr>
+            <tr>
+              <td class="name">玩家评论 / 工单 / 日志分类</td>
+              <td>极速轻量</td>
+              <td>Hydrogen · Luna · Haiku 5.5</td>
+              <td>结构化打标和情绪归类不需要重装推理；按 Luna 约 $0.10 / M 输入价估算，百万级评论清洗成本可控。</td>
+            </tr>
+            <tr>
+              <td class="name">客服实时路由与 FAQ</td>
+              <td>极速轻量</td>
+              <td>Hydrogen · Luna · Haiku 5.5</td>
+              <td>优先关注首字延迟与意图路由准确率；Haiku 5.5 可按问题复杂度设置较低 <code>effort</code> 以保响应速度。</td>
+            </tr>
+            <tr>
+              <td class="name">自动化测试与子 Agent 并行</td>
+              <td>主力规划 + 轻量执行</td>
+              <td>Neon + Hydrogen · Sol + Luna · Opus/Sonnet + Haiku</td>
+              <td>把读取日志、执行测试脚本、归纳报错拆成独立单步任务并发处理，不要全链路挂着超旗舰跑循环。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>四个常见误读</h3>
+      <ol class="mis">
+        <li><b>拿最贵的档位跑批量任务。</b>评论情感归类、战斗日志抽取、配置表字段校验这类规则清晰的任务，轻量档已经够用；用超旗舰硬跑不仅没有明显收益，单价和延迟还会放大十倍以上。</li>
+        <li><b>只认品牌代号，不看所属档位。</b>同一代家族里，Astra 与 Luna、Carbon 与 Hydrogen 之间差着多个能力与价格层级。团队制定接入规范时，应先定档位再允许各岗位按习惯选品牌。</li>
+        <li><b>把定位象限当成真实跑分。</b>象限表反映的是产品线设计定位，不代表具体到某家引擎 API、特定小语种本地化或某种自研脚本语法上的绝对胜率，正式接入前仍应拿本项目的真实样本小批盲测。</li>
+        <li><b>未脱敏的玩家数据直接送入第三方 API。</b>玩家聊天记录、充值流水、未公开版本包体在接入外部接口前，必须先核对对应商业协议的数据保留与不用于模型训练条款，并先做字段脱敏。</li>
+      </ol>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section id="s7" class="content-section">
+      <h2><span class="no">07</span>资料来源与免责声明</h2>
+
+      <ol class="sources">
+        <li>Google AI Studio，《Latest Gemini models - Gemini API》。<a href="https://ai.google.dev/gemini-api/docs/latest-model" target="_blank" rel="noopener noreferrer">ai.google.dev</a></li>
+        <li>Google DeepMind，《Gemini 4 Carbon - Model Card》。<a href="https://deepmind.google/models/model-cards/gemini-4-carbon/" target="_blank" rel="noopener noreferrer">deepmind.google</a></li>
+        <li>Google DeepMind，《Gemini 4 Hydrogen - Model Card》。<a href="https://deepmind.google/models/model-cards/gemini-4-hydrogen/" target="_blank" rel="noopener noreferrer">deepmind.google</a></li>
+        <li>Google，《Introducing Gemini 4 Hydrogen for Agentic Workflows》。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/" target="_blank" rel="noopener noreferrer">blog.google</a></li>
+        <li>Google AI Studio，《What's new in Gemini 4 Neon - Gemini API》。<a href="https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon" target="_blank" rel="noopener noreferrer">ai.google.dev</a></li>
+        <li>Google AI Studio，《Gemini deprecations - Gemini API》。<a href="https://ai.google.dev/gemini-api/docs/deprecations" target="_blank" rel="noopener noreferrer">ai.google.dev</a></li>
+        <li>Google Antigravity，《Gemini 4 Neon in Google Antigravity》。<a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/" target="_blank" rel="noopener noreferrer">antigravity.google</a></li>
+        <li>Google，《Nano Banana 2: Google’s latest AI image generation model》。<a href="https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/" target="_blank" rel="noopener noreferrer">blog.google</a></li>
+        <li>OpenAI，《GPT-6 Astra: A new generation of intelligence》。<a href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener noreferrer">openai.com</a></li>
+        <li>OpenAI，《Introducing GPT-6 Sol and Luna》。<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/" target="_blank" rel="noopener noreferrer">openai.com</a></li>
+        <li>OpenAI，《Introducing GPT-6.1 Terra》。<a href="https://openai.com/index/introducing-gpt-6-1-terra/" target="_blank" rel="noopener noreferrer">openai.com</a></li>
+        <li>OpenAI，《GPT-6 and Intelligent UI for everyone》。<a href="https://openai.com/index/gpt-6-for-everyone/" target="_blank" rel="noopener noreferrer">openai.com</a></li>
+        <li>OpenAI Help Center，《GPT-6 and other models in ChatGPT》。<a href="https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt" target="_blank" rel="noopener noreferrer">help.openai.com</a></li>
+        <li>Anthropic，《Introducing Claude Fable 5.2 and Claude Mythos 5.2》。<a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" target="_blank" rel="noopener noreferrer">anthropic.com</a></li>
+        <li>Anthropic，《Introducing Claude Opus 5.5》。<a href="https://www.anthropic.com/claude-opus-5-5" target="_blank" rel="noopener noreferrer">anthropic.com</a></li>
+        <li>Anthropic，《Introducing Claude Sonnet 5.5》。<a href="https://www.anthropic.com/claude-sonnet-5-5" target="_blank" rel="noopener noreferrer">anthropic.com</a></li>
+        <li>Anthropic，《Introducing Claude Haiku 5.5》。<a href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">anthropic.com</a></li>
+        <li>Claude Platform Docs，《Context windows》。<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener noreferrer">platform.claude.com</a></li>
+      </ol>
+
+      <div class="note" style="margin-top:26px">
+        <span class="n-t">免责声明</span>
+        本文内容整理截至 <b>2026 年 11 月</b>；各型号能力参数、API 单价与订阅包含范围以各平台当时公布为准。第 03 节定位象限、第 05 节通用选型与第 06 节游戏团队用法属于编辑判断，不构成第三方跑分或采购背书。与原稿相比，本文已删去缺乏客观基准的主观夸赞表述（如前端审美或中文口碑等评价），以及依赖特定工具配额冷却规则的操作组合，并将 Gemini 4 Argon 的现状按官方文档修正为「API 尚未弃用、部分应用端由 Neon 接替」。
+      </div>
+
+    </section>
+
+    <footer class="foot">
+      <p>喜欢本项目？<a href="https://github.com/xuvoxuvo/game-industry-handbook">点个 Star</a> 吧！</p>
+      <p>Copyright © 2017-2026 设计者笔记. All rights reserved.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > .content-section'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.rail nav a[data-section]'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var percent = document.getElementById('readingPercent');
+  var fill = document.getElementById('readingFill');
+  var position = document.getElementById('readingPosition');
+  var casePosition = document.getElementById('casePosition');
+  var bar = document.getElementById('readingBar');
+  var topFill = document.getElementById('topFill');
+  var scheduled = false;
+
+  function updateReading(){
+    scheduled = false;
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var progress = max ? Math.min(100, Math.max(0, 100 * window.scrollY / max)) : 100;
+    var rounded = Math.round(progress);
+    if (percent) percent.textContent = rounded + '%';
+    if (fill) fill.style.width = progress + '%';
+    if (topFill) topFill.style.width = progress + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(rounded));
+
+    var threshold = Math.min(200, window.innerHeight * 0.23);
+    var index = 0;
+    sections.forEach(function(section, i){
+      if (section.getBoundingClientRect().top <= threshold) index = i;
+    });
+    if (max - window.scrollY < 3) index = sections.length - 1;
+
+    navLinks.forEach(function(link, i){
+      link.classList.toggle('active', i === index);
+      link.classList.toggle('visited', i < index);
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (position && navLinks[index]) position.textContent = navLinks[index].dataset.label;
+
+    var activeCase = null;
+    cases.forEach(function(c){ if (c.getBoundingClientRect().top <= threshold) activeCase = c; });
+    if (casePosition){
+      casePosition.hidden = !activeCase;
+      if (activeCase){
+        var n = cases.indexOf(activeCase) + 1;
+        casePosition.textContent = '案例 ' + String(n).padStart(2, '0') + ' / ' + cases.length + ' · ' + activeCase.querySelector('h3').textContent;
+      }
+    }
+  }
+
+  function requestUpdate(){
+    if (!scheduled){ scheduled = true; requestAnimationFrame(updateReading); }
+  }
+
+  window.addEventListener('scroll', requestUpdate, {passive: true});
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestUpdate);
+  updateReading();
+})();
+</script>
+</body>
+</html>
