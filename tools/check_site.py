@@ -9,6 +9,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE_BASE = "/game-industry-handbook"  # GitHub Pages 项目页路径；404 用绝对路径引用资源
 VOID_TAGS = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
@@ -25,6 +26,7 @@ class PageParser(HTMLParser):
         self.main_sections: list[str] = []
         self.links: list[str] = []
         self.has_sources = False
+        self.h1_count = 0
         self.errors: list[str] = []
         self._style_chunks: list[str] = []
         self._in_style = False
@@ -46,6 +48,9 @@ class PageParser(HTMLParser):
 
         if tag_l == "a" and "href" in attr_map:
             self.links.append(attr_map["href"])
+
+        if tag_l == "h1":
+            self.h1_count += 1
 
         if "sources" in classes:
             self.has_sources = True
@@ -93,6 +98,30 @@ class PageParser(HTMLParser):
         return "\n".join(self._style_chunks)
 
 
+def check_links(page_path: Path, raw: str) -> list[str]:
+    """Every site-relative href must resolve to an existing file or directory."""
+    errors: list[str] = []
+    for href in re.findall(r'href="([^"]+)"', raw):
+        if href.startswith(("http://", "https://", "mailto:", "#", "//")):
+            continue
+        target = href.split("#")[0].split("?")[0]
+        if not target:
+            continue
+        if target.startswith("/"):
+            if not (target == SITE_BASE or target.startswith(SITE_BASE + "/")):
+                errors.append(f"absolute link outside site base: {href}")
+                continue
+            target = target[len(SITE_BASE) :] or "/"
+            resolved = (ROOT / target.lstrip("/")).resolve()
+        else:
+            resolved = (page_path.parent / target).resolve()
+        if target.endswith("/") or resolved.is_dir():
+            resolved = resolved / "index.html"
+        if not resolved.exists():
+            errors.append(f"broken link: {href}")
+    return errors
+
+
 def check_page(path: Path, is_article: bool) -> tuple[PageParser, list[str]]:
     raw = path.read_text(encoding="utf-8")
     parser = PageParser()
@@ -100,6 +129,15 @@ def check_page(path: Path, is_article: bool) -> tuple[PageParser, list[str]]:
     parser.close()
 
     errors = list(parser.errors)
+
+    if parser.h1_count != 1:
+        errors.append(f"expected exactly one <h1>, found {parser.h1_count}")
+
+    for number, body in enumerate(re.findall(r"(?s)<table>(.*?)</table>", raw), start=1):
+        if "<caption>" not in body:
+            errors.append(f"table #{number} missing <caption>")
+
+    errors.extend(check_links(path, raw))
 
     css = parser.css_text
     if re.search(r"@import\b", css, re.I):
@@ -121,6 +159,9 @@ def check_page(path: Path, is_article: bool) -> tuple[PageParser, list[str]]:
             errors.append(
                 f"nav/section mismatch: nav={parser.nav_sections} vs main={parser.main_sections}"
             )
+        expected = ["introduction", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12"]
+        if parser.main_sections and parser.main_sections != expected[: len(parser.main_sections)]:
+            errors.append(f"section ids not sequential from s1: {parser.main_sections}")
         if not parser.has_sources:
             errors.append("missing element with class='sources'")
 

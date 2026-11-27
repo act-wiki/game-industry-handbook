@@ -514,7 +514,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
         <h3>Claude Opus 5.5（巨著）</h3>
         <dl class="kv">
           <dt>代号寓意</dt><dd>Opus 意为「宏篇巨著/代表作」，象征体系化的大工程能力。</dd>
-          <dt>核心定位</dt><dd>Anthropic 官方定位的复杂开发日常主力旗舰，支持 1M 上下文与自适应思考（默认 <code>medium</code> effort），面向长程自主编码与桌面操控。</dd>
+          <dt>核心定位</dt><dd>Anthropic 官方定位的复杂开发日常主力旗舰，支持 1M 上下文与自适应思考（<code>effort</code> 档位可调），面向长程自主编码与桌面操控。</dd>
           <dt>适合任务</dt><dd>复杂项目规划与代码审查、跨文件深度重构、长链条自主排错。</dd>
         </dl>
         <p><b>边界：</b>相比 Sonnet 5.5 与 Haiku 5.5 单价与延迟仍偏高，高频流水线任务没必要全量调用。</p>
@@ -528,7 +528,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
         <h3>Claude Sonnet 5.5（十四行诗）</h3>
         <dl class="kv">
           <dt>代号寓意</dt><dd>Sonnet（十四行诗）讲求格律与精炼之美，象征结构严谨与速度均衡。</dd>
-          <dt>核心定位</dt><dd>定位为 Opus 5.5 的高速低耗互补主力，支持 1M 上下文与自适应思考（默认 <code>high</code> effort），专攻日常编程、文档生成与长时视觉理解。</dd>
+          <dt>核心定位</dt><dd>定位为 Opus 5.5 的高速低耗互补主力，支持 1M 上下文与自适应思考（<code>effort</code> 档位可调），专攻日常编程、文档生成与长时视觉理解。</dd>
           <dt>适合任务</dt><dd>日常功能迭代、前端页面与技术文档撰写、高频交互式编程工作流。</dd>
         </dl>
         <p><b>边界：</b>遇到涉及几十个文件联动的超长程重构时，仍可交由 Opus 5.5 负责规划与兜底。</p>
@@ -692,7 +692,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
 
       <div class="note" style="margin-top:26px">
         <span class="n-t">免责声明</span>
-        本文内容整理截至 <b>2026 年 11 月</b>；各型号能力参数、API 单价与订阅包含范围以各平台当时公布为准。第 03 节定位象限、第 05 节通用选型与第 06 节游戏团队用法属于编辑判断，不构成第三方跑分或采购背书。与原稿相比，本文已删去缺乏客观基准的主观夸赞表述（如前端审美或中文口碑等评价），以及依赖特定工具配额冷却规则的操作组合，并将 Gemini 4 Argon 的现状按官方文档修正为「API 尚未弃用、部分应用端由 Neon 接替」。
+        本文内容整理截至 <b>2026 年 11 月</b>；各型号能力参数、API 单价与订阅包含范围以各平台当时公布为准。第 03 节定位象限、第 05 节通用选型与第 06 节游戏团队用法属于编辑判断，不构成第三方跑分或采购背书。接入前请用本项目的真实样本小批验证，尤其留意本地化语种、引擎版本与自研脚本语法这三类场景。
       </div>
 
     </section>
@@ -749,7 +749,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
       casePosition.hidden = !activeCase;
       if (activeCase){
         var n = cases.indexOf(activeCase) + 1;
-        casePosition.textContent = '案例 ' + String(n).padStart(2, '0') + ' / ' + cases.length + ' · ' + activeCase.querySelector('h3').textContent;
+        casePosition.textContent = '型号 ' + String(n).padStart(2, '0') + ' / ' + cases.length + ' · ' + activeCase.querySelector('h3').textContent;
       }
     }
   }
