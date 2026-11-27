@@ -2,7 +2,7 @@
 
 基于 AI 整理游戏行业知识，汇总成手册。一篇文章一个 HTML 文件，直接发布，没有构建步骤。
 
-线上地址：`https://xuvoxuvo.github.io/game-industry-handbook/`
+线上地址：`https://action-game-design.github.io/game-industry-handbook/`
 
 ---
 

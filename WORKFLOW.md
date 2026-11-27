@@ -261,7 +261,7 @@ git commit -m "新增：<文章标题>"
 git push
 ```
 
-推送后 Actions 自动发布到 `https://xuvoxuvo.github.io/game-industry-handbook/`（纯静态上传，无构建）。
+推送后 Actions 自动发布到 `https://action-game-design.github.io/game-industry-handbook/`（纯静态上传，无构建）。
 
 ---
 
