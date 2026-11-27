@@ -11,7 +11,10 @@
 ```text
 .
 ├── index.html                                  # 文章列表
-├── articles/<slug>/index.html                   # 正文（单文件，样式与脚本内联）
+├── articles/<slug>/index.html                  # 正文（单文件，样式与脚本内联）
+├── tools/check_site.py                         # 站点自检脚本（无外部依赖）
+├── .github/workflows/pages.yml                 # GitHub Pages 发布流程
+├── AGENTS.md                                   # 供稿与改站规则
 ├── 404.html
 ├── favicon.svg
 └── WORKFLOW.md                                 # 新增文章的完整步骤
@@ -38,7 +41,7 @@
 ## 页面逻辑
 
 - 左侧贴边目录（220px）：短标题锚点、当前章节高亮、已读状态；下方阅读百分比与进度条，滚动时显示当前案例
-- 右侧 900px 正文：导语（标签 / 两行标题 / 导语 / 元信息 / 5 个指标卡 / 开篇提示）→ 9 个章节 → 参考资料与站点信息
+- 右侧 900px 正文：导语（标签 / 两行标题 / 导语 / 元信息 / 5 个指标卡 / 开篇提示）→ 若干章节 → 参考资料与站点信息
 - 移动端（≤ 980px）：目录变顶部胶囊导航，页面顶部出现 3px 阅读进度条
 
 改目录文字时注意：`<a href="#s1" data-label="01 一条结论">01 一条结论</a>` —— `data-label` 决定左上角进度条旁的短标签。
@@ -47,9 +50,10 @@
 
 ## 本地预览
 
-直接双击 `index.html`。要验证相对路径，起一个静态服务器：
+直接双击 `index.html`。要验证相对路径并运行站点检查：
 
 ```bash
+python tools/check_site.py
 python -m http.server 8080
 # http://localhost:8080/
 ```

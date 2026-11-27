@@ -9,9 +9,11 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:#f5f2ec;color:#252a2e;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:#32677c;text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid #26716b;outline-offset:2px}
 strong{font-weight:700}
 em.hl{font-style:normal;background:linear-gradient(transparent 60%,#d8e8e3 60%)}
 
@@ -211,7 +213,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
 /* ---------- 列表与徽章（本页统一样式） ---------- */
 .content-section ul{margin:10px 0 18px;padding-left:1.25em;list-style:square}
 .content-section ul li{margin-bottom:6px}
-.content-section ul li::marker{color:var(--accent)}
+.content-section ul li::marker{color:#26716b}
 .content-section .note ol.mis{margin-top:6px}
 .badge.b-high{background:#fdecea;color:#b3261e}
 .badge.b-mid{background:#fff4e0;color:#a35a00}

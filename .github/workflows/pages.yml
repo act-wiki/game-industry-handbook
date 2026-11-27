@@ -24,6 +24,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check site
+        run: python3 tools/check_site.py
+
       # 站点是纯静态文件，没有构建步骤，只把要发布的文件挑出来。
       - name: Collect site files
         run: |

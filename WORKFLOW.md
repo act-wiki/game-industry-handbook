@@ -34,7 +34,7 @@ Copy-Item -Recurse articles\2026-mobile-game-metrics articles\<slug>
 | # | 位置 | 改什么 |
 | --- | --- | --- |
 | 1 | `<head>` | `<title>`、`<meta name="description">` |
-| 2 | 左栏 `.rail__brand` | 短标题（不超过 8 字）+ 副标题 |
+| 2 | 左栏 `.rail .brand` | 短标题（不超过 8 字）+ 副标题 |
 | 3 | 左栏 `<nav>` | 每条 `<a href="#s1" data-section="s1" data-label="01 一条结论">01 一条结论</a>`：**短标签**，不是正文章节全名 |
 | 4 | 导语 `<header class="hero content-section">` | eyebrow、`<h1>`、lead、补充段落、`.meta` 四项、`.stats` 五张卡 |
 | 5 | 各 `<section class="content-section">` | `id` 从 `s1` 连续编号，`<h2><span class="no">01</span>完整标题</h2>` |
@@ -224,6 +224,7 @@ Copy-Item -Recurse articles\2026-mobile-game-metrics articles\<slug>
 ## 5. 本地验收
 
 ```bash
+python tools/check_site.py    # 必须输出 OK
 python -m http.server 8080    # 然后打开 http://localhost:8080/
 ```
 

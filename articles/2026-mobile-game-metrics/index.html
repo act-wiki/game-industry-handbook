@@ -9,9 +9,11 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:#f5f2ec;color:#252a2e;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
 a{color:#32677c;text-decoration:none}
 a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid #26716b;outline-offset:2px}
 strong{font-weight:700}
 em.hl{font-style:normal;background:linear-gradient(transparent 60%,#d8e8e3 60%)}
 
@@ -210,7 +212,7 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
 /* ---------- 通用列表与徽章（供新文章复用） ---------- */
 .content-section ul{margin:10px 0 18px;padding-left:1.25em;list-style:square}
 .content-section ul li{margin-bottom:6px}
-.content-section ul li::marker{color:var(--accent)}
+.content-section ul li::marker{color:#26716b}
 .content-section .note ol.mis{margin-top:6px}
 .badge.b-high{background:#fdecea;color:#b3261e}
 .badge.b-mid{background:#fff4e0;color:#a35a00}
@@ -684,16 +686,16 @@ ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
       <h2><span class="no">09</span>数据来源与免责声明</h2>
 
       <ol class="sources">
-        <li>GameAnalytics，《2026 Mobile &amp; PC Gaming Benchmarks》，2026 年 8 月更新（16,000+ 款手游，2025 全年数据）。<a href="https://www.gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks" target="_blank" rel="noopener">gameanalytics.com</a></li>
-        <li>Mobilegamer.biz / AppMagic，2026 年 1 月全球手游收入榜（经 36 氪、17173 转载）。<a href="https://www.36kr.com/p/3668697166668674" target="_blank" rel="noopener">36kr.com</a>　<a href="https://news.17173.com/content/08042026/115440375.shtml" target="_blank" rel="noopener">17173.com</a></li>
-        <li>QuestMobile，《2026 年手游半年报》（经游戏干线整理）。<a href="https://www.163.com/dy/article/L36T51A005268VHQ_pdya11y.html" target="_blank" rel="noopener">163.com</a></li>
-        <li>中金公司，《游戏 1H26：新周期叙事，本土深潜与全球突围》，2026 年 8 月。<a href="https://finance.sina.com.cn/stock/stockzmt/2026-08-04/doc-inimcatx2254451.shtml" target="_blank" rel="noopener">新浪财经</a></li>
-        <li>艾媒咨询，《2026 年中国手游用户消费行为洞察》。<a href="https://www.iimedia.cn/c1061/113994.html" target="_blank" rel="noopener">iimedia.cn</a></li>
-        <li>AppsFlyer / Moloco 口径汇编（付费率、收入集中度、ARPDAU）。<a href="https://www.thinkingai.cn/hub/scenarios/game-data-analytics-guide/" target="_blank" rel="noopener">thinkingai.cn</a></li>
-        <li>GameMantra，Whale segmentation beyond the binary（5% / 65% 集中度），2026 年 6 月。<a href="https://blog.gamemantra.ai/whale-segmentation-beyond-the-binary-2026" target="_blank" rel="noopener">gamemantra.ai</a></li>
-        <li>《超自然行动组》长线数据（DoNews / 松果财经，2026 年 7 月）。<a href="https://www.donews.com/article/detail/5459/103995.html" target="_blank" rel="noopener">donews.com</a></li>
-        <li>DataEye，《异环》首月流水拆解（钛媒体，2026 年 5 月）。<a href="https://www.tmtpost.com/7991562.html" target="_blank" rel="noopener">tmtpost.com</a></li>
-        <li>Delta Force Mobile 10 月收入下滑（OtakuKart，2026 年 11 月）。<a href="https://otakukart.com/delta-force-mobile-revenue-falls-39-in-october-2026-dropping-from-38-2-million-to-23-5-million/" target="_blank" rel="noopener">otakukart.com</a></li>
+        <li>GameAnalytics，《2026 Mobile &amp; PC Gaming Benchmarks》，2026 年 8 月更新（16,000+ 款手游，2025 全年数据）。<a href="https://www.gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks" target="_blank" rel="noopener noreferrer">gameanalytics.com</a></li>
+        <li>Mobilegamer.biz / AppMagic，2026 年 1 月全球手游收入榜（经 36 氪、17173 转载）。<a href="https://www.36kr.com/p/3668697166668674" target="_blank" rel="noopener noreferrer">36kr.com</a>　<a href="https://news.17173.com/content/08042026/115440375.shtml" target="_blank" rel="noopener noreferrer">17173.com</a></li>
+        <li>QuestMobile，《2026 年手游半年报》（经游戏干线整理）。<a href="https://www.163.com/dy/article/L36T51A005268VHQ_pdya11y.html" target="_blank" rel="noopener noreferrer">163.com</a></li>
+        <li>中金公司，《游戏 1H26：新周期叙事，本土深潜与全球突围》，2026 年 8 月。<a href="https://finance.sina.com.cn/stock/stockzmt/2026-08-04/doc-inimcatx2254451.shtml" target="_blank" rel="noopener noreferrer">新浪财经</a></li>
+        <li>艾媒咨询，《2026 年中国手游用户消费行为洞察》。<a href="https://www.iimedia.cn/c1061/113994.html" target="_blank" rel="noopener noreferrer">iimedia.cn</a></li>
+        <li>AppsFlyer / Moloco 口径汇编（付费率、收入集中度、ARPDAU）。<a href="https://www.thinkingai.cn/hub/scenarios/game-data-analytics-guide/" target="_blank" rel="noopener noreferrer">thinkingai.cn</a></li>
+        <li>GameMantra，Whale segmentation beyond the binary（5% / 65% 集中度），2026 年 6 月。<a href="https://blog.gamemantra.ai/whale-segmentation-beyond-the-binary-2026" target="_blank" rel="noopener noreferrer">gamemantra.ai</a></li>
+        <li>《超自然行动组》长线数据（DoNews / 松果财经，2026 年 7 月）。<a href="https://www.donews.com/article/detail/5459/103995.html" target="_blank" rel="noopener noreferrer">donews.com</a></li>
+        <li>DataEye，《异环》首月流水拆解（钛媒体，2026 年 5 月）。<a href="https://www.tmtpost.com/7991562.html" target="_blank" rel="noopener noreferrer">tmtpost.com</a></li>
+        <li>Delta Force Mobile 10 月收入下滑（OtakuKart，2026 年 11 月）。<a href="https://otakukart.com/delta-force-mobile-revenue-falls-39-in-october-2026-dropping-from-38-2-million-to-23-5-million/" target="_blank" rel="noopener noreferrer">otakukart.com</a></li>
       </ol>
 
       <div class="note" style="margin-top:26px">
