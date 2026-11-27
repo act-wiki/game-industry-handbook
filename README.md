@@ -62,7 +62,11 @@ python -m http.server 8080
 
 ## 部署
 
+线上地址：<https://action-game-design.github.io/game-industry-handbook/>
+
 推送到 `main` 后由 `.github/workflows/pages.yml` 直接上传静态文件（没有构建步骤）。首次需要在仓库 **Settings → Pages → Source** 选 **GitHub Actions**。
+
+**仓库迁移或改名后不会自动部署**：GitHub 会停用 Actions 的自动触发。症状是 push 成功、远端有新提交，但站点仍停在旧内容、Actions 里没有新运行。处理方式是到 **Actions** 页面点启用（或 **Settings → Actions → General** 允许 Actions），再手动 **Run workflow**，之后 push 才会恢复自动发布。
 
 ---
 
