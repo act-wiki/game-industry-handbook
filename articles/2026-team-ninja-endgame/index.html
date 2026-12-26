@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按发售时间梳理 Team Ninja 2017–2026 年六款动作 RPG（仁王 1/2/3、FFO、卧龙、浪人崛起）的终局玩法，拆解其关卡组织、内容量口径与可复用设计经验。">
+<title>Team Ninja 九年终局玩法演进：关卡组织、内容量与可复用经验</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#f5f2ec;color:#252a2e;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:#32677c;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid #26716b;outline-offset:2px}
+strong{font-weight:700}
+em.hl{font-style:normal;background:linear-gradient(transparent 60%,#d8e8e3 60%)}
+
+/* ---------- 布局 ---------- */
+.shell{display:grid;grid-template-columns:220px minmax(0,900px);gap:42px;max-width:1240px;margin:auto;padding:48px 35px 72px}
+main{min-width:0}
+
+/* ---------- 左栏 ---------- */
+.rail{position:sticky;top:28px;height:calc(100vh - 56px);overflow:auto;font-size:13px}
+.rail .brand{font-size:23px;font-weight:700;line-height:1.5;letter-spacing:2px;padding-bottom:22px;border-bottom:1px solid #d1ccc1}
+.rail .brand small{display:block;font-size:12px;font-weight:400;letter-spacing:1px;margin-top:5px;color:#6a747b}
+.rail nav{margin-top:16px}
+.rail nav a{display:block;margin:3px 0;padding:8px 12px;color:#57616a;border-left:3px solid transparent;transition:background .15s,color .15s}
+.rail nav a::before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #aab5b9;border-radius:50%;margin-right:10px;vertical-align:middle}
+.rail nav a.visited::before{background:#6d9292;border-color:#6d9292}
+.rail nav a.active{background:#e2ecea;color:#174d4d;border-left-color:#26716b;font-weight:700;text-decoration:none}
+.rail nav a.active::before{background:#26716b;border-color:#26716b;box-shadow:0 0 0 3px #26716b19}
+.reading-status{margin-top:24px;padding:16px 12px;border-top:1px solid #d5dad7}
+.progress-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#61716e}
+.progress-line strong{font-variant-numeric:tabular-nums;color:#26716b}
+.progress-track{height:4px;border-radius:3px;background:#dbe3de;margin:10px 0;overflow:hidden}
+.progress-fill{width:0;height:100%;background:#26716b}
+.current-case{font-size:12px;line-height:1.7;color:#6a7679;overflow-wrap:anywhere}
+.rail .backlink{display:inline-block;margin-top:18px;font-size:12px;color:#6a747b;border-bottom:1px solid #d1ccc1}
+.rail .backlink:hover{color:#26716b;border-color:#26716b;text-decoration:none}
+
+/* ---------- 移动端顶部细进度条 ---------- */
+.top-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#dbe3de;z-index:50;display:none}
+.top-progress>div{height:100%;width:0;background:#26716b}
+
+/* ---------- 头图 ---------- */
+.hero{padding:0 0 35px;margin-bottom:38px;border-bottom:3px solid #344954}
+.eyebrow{color:#65777f;font-size:12px;letter-spacing:3px}
+.hero h1{font-weight:700;font-size:48px;line-height:1.5;letter-spacing:3px;margin:18px 0 20px;color:#252a2e}
+.hero h1 strong{font-weight:700;color:#1f5e59}
+.hero .lead{font-size:18px;line-height:1.9;margin:22px 0;color:#3f515b;max-width:46em}
+.hero p{margin:14px 0;color:#4c565b}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;padding-top:16px;border-top:1px solid #d3d9d7;font-size:12.5px;color:#788087}
+.meta b{color:#39454f;font-weight:700}
+
+/* ---------- 指标卡 ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 8px}
+.stat{background:#fffdf9;border-top:5px solid #8fa6aa;padding:13px 14px 15px}
+.stat.accent{border-top-color:#c0573f}
+.stat .s-label{font-size:12px;line-height:1.5;color:#65777f}
+.stat .s-value{font-size:30px;font-weight:700;line-height:1.2;margin:6px 0 3px;color:#26343e;font-variant-numeric:tabular-nums}
+.stat .s-value span{font-size:14px;font-weight:600;color:#6a747b;margin-left:1px}
+.stat.accent .s-value{color:#a8402c}
+.stat .s-foot{font-size:11.5px;color:#788087}
+
+/* ---------- 主体 ---------- */
+section.content-section{padding:0 0 32px;scroll-margin-top:24px}
+h2{font-size:25px;line-height:1.5;color:#263e49;padding:18px 0 12px;border-bottom:1px solid #c8ced0;margin:40px 0 22px}
+h2 .no{color:#26716b;font-weight:700;margin-right:12px;font-variant-numeric:tabular-nums}
+h3{font-size:19px;line-height:1.65;margin:32px 0 13px;font-weight:700;color:#26343e}
+p{margin:14px 0}
+.lead-in{color:#4c565b}
+.small{font-size:13px;color:#6a747b}
+
+/* ---------- 表格 ---------- */
+.table-wrap{overflow-x:auto;margin:20px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65}
+caption{caption-side:top;text-align:left;font-size:12.5px;color:#6a747b;padding-bottom:9px;line-height:1.6}
+th{text-align:left;font-weight:700;font-size:12.5px;letter-spacing:.4px;color:#4d5c63;padding:0 12px 9px 0;border-bottom:2px solid #a9b6b9;white-space:nowrap;vertical-align:bottom}
+td{padding:11px 12px 11px 0;border-bottom:1px solid #dde2e0;vertical-align:top}
+td:last-child,th:last-child{padding-left:14px;padding-right:0}
+tbody tr:hover td{background:#faf8f2}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:13.5px}
+th.num{text-align:right}
+td.name{font-weight:700;white-space:nowrap;color:#2b3b42}
+.sub{display:block;font-size:11.5px;color:#788087;font-weight:400;margin-top:2px;white-space:nowrap}
+
+/* ---------- 徽章 ---------- */
+.badge{display:inline-block;font-size:11.5px;line-height:1.65;padding:1px 8px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.b-data{color:#276756;background:#dcece6}
+.b-est{color:#34547a;background:#e6edf6}
+.b-warn{color:#9a493d;background:#f1ded8}
+.b-plain{color:#5b666c;background:#e9e7e0}
+
+/* ---------- 提示块 ---------- */
+.note{font-size:13.5px;background:#e9eef0;padding:16px 20px;color:#4b5a60;border-radius:2px;margin:22px 0}
+.note .n-t{display:block;font-size:11.5px;letter-spacing:1.5px;font-weight:700;color:#4d6b74;margin-bottom:5px}
+.note b{color:#252a2e}
+.terms{background:#fffdf8;border-left:4px solid #b09a71;margin:24px 0;padding:15px 24px;font-size:14px;color:#4c565b}
+.terms b{color:#252a2e}
+.terms .n-t{display:block;font-size:11.5px;letter-spacing:1.5px;font-weight:700;color:#8a744a;margin-bottom:6px}
+
+/* ---------- 条形图 ---------- */
+.chart{margin:22px 0 6px}
+.bar-row{display:grid;grid-template-columns:168px 1fr 112px;align-items:center;gap:14px;padding:7px 0}
+.b-label{font-size:13.5px;font-weight:700;line-height:1.4;color:#2b3b42}
+.b-label span{display:block;font-size:11.5px;color:#788087;font-weight:400}
+.track{height:12px;background:#e9e6de;position:relative}
+.fill{height:100%;background:#5c8f92}
+.fill.alt{background:#c0573f}
+.b-val{text-align:right;font-size:13px;font-weight:700;font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- 案例卡 ---------- */
+.case{--accent:#56769c;--tint:#e6edf6;background:#fffdf9;border:1px solid #d6dce0;border-left:7px solid var(--accent);padding:22px 26px;margin:26px 0 30px;box-shadow:0 2px 7px #263e4908;scroll-margin-top:20px}
+.case.c-nioh{--accent:#26716b;--tint:#e2ecea}
+.case.c-exp{--accent:#8a6a3f;--tint:#f5efe4}
+.case.c-open{--accent:#c0573f;--tint:#f7e6e1}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 13px;border-bottom:1px solid #dce0e2}
+.case-badge{font-size:14px;line-height:1.6;font-weight:700;color:var(--accent);background:var(--tint);padding:4px 12px;border:1px solid var(--accent);border-radius:4px}
+.case-number{font-size:12.5px;letter-spacing:1px;color:#75808a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.case h3{margin:16px 0 12px;font-size:21px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;margin:8px 0 12px;font-size:14px}
+.kv dt{color:#788087}
+.kv dd{margin:0;color:#2b3b42}
+.case p{margin:10px 0;font-size:14.5px;color:#4c565b}
+.case p:last-child{margin-bottom:0}
+
+/* ---------- 编号列表 ---------- */
+ol.mis{margin:16px 0 0;padding:0;list-style:none;counter-reset:m}
+ol.mis li{counter-increment:m;position:relative;padding:14px 0 14px 48px;border-bottom:1px solid #dde2e0;font-size:14.5px;color:#4c565b}
+ol.mis li:last-child{border-bottom:none}
+ol.mis li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:15px;font-family:"Cascadia Mono",Consolas,monospace;font-size:12px;color:#a8402c;border:1px solid #d8b3a8;padding:0 5px;line-height:1.6}
+ol.mis b{display:block;color:#252a2e;margin-bottom:1px}
+
+/* ---------- 参考 ---------- */
+.sources{font-size:13px;line-height:1.9;color:#4c565b;margin:0;padding-left:20px}
+.sources li{margin-bottom:5px}
+.sources a{overflow-wrap:anywhere}
+.foot{border-top:1px solid #c8d0cd;margin-top:44px;padding:20px 0 4px;font-size:12.5px;line-height:1.95;color:#718079}
+.foot p{margin:5px 0}
+.foot a{color:#32677c;text-decoration:none;border-bottom:1px solid #c8d0cd}
+.foot a:hover{color:#26716b;border-color:#26716b;text-decoration:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:980px){
+  .top-progress{display:block}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:24px 20px 56px}
+  .rail{position:static;height:auto;overflow:visible}
+  .rail .brand{font-size:19px;padding-bottom:12px;letter-spacing:1px}
+  .rail nav{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:12px}
+  .rail nav a{margin:0;padding:5px 10px;border:1px solid #d5dad7;border-radius:999px;font-size:12px}
+  .rail nav a::before{display:none}
+  .rail nav a.active{border-color:#26716b}
+  .rail nav a.visited{color:#446b68}
+  .reading-status{margin-top:14px;padding:12px 0;border-top:none}
+  .current-case{display:none}
+  .hero{padding-top:8px}
+  .hero h1{font-size:30px;letter-spacing:1px}
+  .hero .lead{font-size:16.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:last-child{grid-column:1/-1}
+  .bar-row{grid-template-columns:126px 1fr 86px;gap:9px}
+  .case{padding:18px 16px;border-left-width:6px}
+  .case h3{font-size:19px}
+  .kv{grid-template-columns:1fr}
+  .kv dt{font-size:12px;color:#8a949a}
+}
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr}
+  .stat:last-child{grid-column:auto}
+  .hero h1{font-size:27px}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:10.5pt}
+  .rail,.top-progress{display:none}
+  .shell{display:block;max-width:none;padding:0}
+  section.content-section{break-inside:auto}
+  h2,h3{break-after:avoid}
+  .case,.note,.terms{break-inside:avoid;box-shadow:none}
+  .hero{border-bottom-width:2px}
+  .hero h1{font-size:25pt}
+  a{color:inherit;text-decoration:none}
+  thead{display:table-header-group}
+  .case-badge,.badge,.stat{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* ---------- 通用列表与徽章 ---------- */
+.content-section ul{margin:10px 0 18px;padding-left:1.25em;list-style:square}
+.content-section ul li{margin-bottom:6px}
+.content-section ul li::marker{color:#26716b}
+.content-section .note ol.mis{margin-top:6px}
+.badge.b-high{background:#fdecea;color:#b3261e}
+.badge.b-mid{background:#fff4e0;color:#a35a00}
+.badge.b-low{background:#e8f5ec;color:#1e7a3d}
+</style>
+</head>
+<body>
+
+<div class="top-progress" aria-hidden="true"><div id="topFill"></div></div>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="brand">忍者组终局设计<small>2017–2026 · Endgame Study</small></div>
+    <nav aria-label="文章目录">
+      <a href="#introduction" data-section="introduction" data-label="导语">导语</a>
+      <a href="#s1" data-section="s1" data-label="01 一条结论">01 一条结论</a>
+      <a href="#s2" data-section="s2" data-label="02 五个零件">02 五个零件</a>
+      <a href="#s3" data-section="s3" data-label="03 六作档案">03 六作档案</a>
+      <a href="#s4" data-section="s4" data-label="04 内容量对比">04 内容量对比</a>
+      <a href="#s5" data-section="s5" data-label="05 四条演进">05 四条演进</a>
+      <a href="#s6" data-section="s6" data-label="06 六条经验">06 六条经验</a>
+      <a href="#s7" data-section="s7" data-label="07 三个坑与边界">07 三个坑与边界</a>
+      <a href="#s8" data-section="s8" data-label="08 参考资料">08 参考资料</a>
+    </nav>
+    <div class="reading-status">
+      <div class="progress-line"><span id="readingPosition">导语</span><strong id="readingPercent">0%</strong></div>
+      <div id="readingBar" class="progress-track" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="readingFill" class="progress-fill"></div></div>
+      <div id="casePosition" class="current-case" hidden></div>
+    </div>
+    <a class="backlink" href="../../">← 全部文章</a>
+  </aside>
+
+  <main>
+
+    <!-- ================= 导语 ================= -->
+    <header id="introduction" class="hero content-section">
+      <div class="eyebrow">LEVEL &amp; SYSTEM DESIGN STUDY · 2026</div>
+      <h1>Team Ninja 九年终局玩法，<br><strong>关卡怎么搭、内容量怎么算</strong></h1>
+      <p class="lead">按发售时间梳理《仁王 1》《仁王 2》《FFO》《卧龙 1》《浪人崛起》《仁王 3》六款作品的终局设计，拆解资产复用逻辑与可以直接抄走的关卡经验。</p>
+      <p>在动作刷宝（Action RPG + Loot）这个细分品类里，Team Ninja 是过去九年迭代样本最连续的工作室：从 2017 年《仁王》的 999 层无间狱，到 2026 年 12 月《仁王 3》刚上线的 100 层修罗战场，每一代都在回答同一个生产问题——<strong>在不重做一套大地图的前提下，怎样把 40 小时的本体资产撑成 300 小时的终局玩法？</strong></p>
+      <p>这份拆解面向关卡策划与系统策划，不写流派配装攻略，只看三件事：关卡是怎么拼起来的、有效内容量到底有多少、哪些改动带来了真提升、哪些改动反倒踩了坑。</p>
+
+      <div class="meta">
+        <div><b>数据时点</b>　2026 年 12 月</div>
+        <div><b>调研样本</b>　2017–2026 年 6 款作品</div>
+        <div><b>排序口径</b>　按本体首发日期升序</div>
+        <div><b>数据分层</b>　官方公告与补丁 / 维基实测 / 耗时估算</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="s-label">调研跨度<br>连续迭代样本</div>
+          <div class="s-value">9<span>年</span></div>
+          <div class="s-foot">2017.02 – 2026.12，共 6 作</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">公认标杆结构<br>仁王 2 奈落狱</div>
+          <div class="s-value">108+30<span>层</span></div>
+          <div class="s-foot">手工定向 + 随机三连战</div>
+        </div>
+        <div class="stat">
+          <div class="s-label">最高名义层数<br>FFO 次元迷宫</div>
+          <div class="s-value">99,999<span>层</span></div>
+          <div class="s-foot">有效缩放约 200–300 层</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">单局最短切片<br>卧龙 千里走单骑</div>
+          <div class="s-value">2–5<span>分</span></div>
+          <div class="s-foot">10 里一营地，上限 10,000 里</div>
+        </div>
+        <div class="stat accent">
+          <div class="s-label">最新开放式爬塔<br>仁王 3 修罗战场</div>
+          <div class="s-value">100<span>层</span></div>
+          <div class="s-foot">每层 5 战域，2026.12 上线</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="n-t">READ THIS FIRST</span>
+        <b>三类信息的口径边界：</b>发售日、DLC 上线日、楼层上限与解锁规则来自官方公告、补丁日志与社区维基，属于可核实事实；地图模板数量为社区解包与清单归纳；单层耗时受配装与跳图策略影响极大，文中一律按「中游毕业构筑常规推进」给区间，并标注 <b>估</b>。另外，《仁王 3》DLC 2《天草大乱》于 <b>2026 年 12 月 17 日</b> 刚推出，其修罗战场机制以截至 2026 年 12 月底的 Ver. 3.01.01 版本为准。
+      </div>
+    </header>
+
+    <!-- ================= 01 ================= -->
+    <section id="s1" class="content-section">
+      <h2><span class="no">01</span>一条结论：层数通胀不是答案，结构压缩才是趋势</h2>
+
+      <p>把九年六款作品并排看，最反直觉的结论是：<em class="hl">终局耐不耐玩，和楼层上限写了几个 9 几乎无关。</em>Team Ninja 先把层数堆到 999（仁王 1），后来甚至放出 10,000 里（卧龙）和 99,999 层（FFO），但口碑最高、留存最稳的《仁王 2》只有 108 + 30 层，最新的《仁王 3》也主动收回到 100 层。</p>
+
+      <p>九年下来，真正持续变化的不是天花板数字，而是四件事：<strong>进场门槛越拉越早、层前探索从「消惩罚」改成「攒收益」、Boss 检验从「双怪同屏」改成「顺序连战」、掉落从纯赌博改成定向轮换加局外永久成长。</strong></p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 1　Team Ninja 六款作品终局玩法总览（按本体首发时间排序，截至 2026 年 12 月）</caption>
+          <thead>
+            <tr>
+              <th>作品与首发日</th>
+              <th>终局玩法</th>
+              <th>上线节点</th>
+              <th class="num">标称规模</th>
+              <th>关卡组织形态</th>
+              <th>核心产出锚点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">仁王 1<span class="sub">2017/02/07</span></td>
+              <td>无间狱<span class="sub">The Abyss</span></td>
+              <td>DLC 3《元和偃武》<span class="sub">2017/09/26</span></td>
+              <td class="num">999 层</td>
+              <td>彼岸 + 4 船消减益 + 熔炉 Boss</td>
+              <td>常世封装升神宝、+值突破</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 2<span class="sub">2020/03/12</span></td>
+              <td>奈落狱 / 深处<span class="sub">Underworld &amp; Depths</span></td>
+              <td>DLC 3《太初武士秘史》<span class="sub">2020/12/17</span></td>
+              <td class="num">108 + 30 层</td>
+              <td>单张主线切片找 4 木灵 + 熔炉（深处多连战）</td>
+              <td>3 层模定向恩宠、琉璃永久强化、+120</td>
+            </tr>
+            <tr>
+              <td class="name">FFO<span class="sub">2022/03/18</span></td>
+              <td>次元迷宫<span class="sub">Rift Labyrinth</span></td>
+              <td>DLC 2（2022/10）<span class="sub">DLC 3 扩百层+</span></td>
+              <td class="num">99,999 层</td>
+              <td>暗黑水晶大厅 + 短时裂隙任务攒次元点数升层</td>
+              <td>召唤兽加护、混沌词条、职业上限 300</td>
+            </tr>
+            <tr>
+              <td class="name">卧龙 1<span class="sub">2023/03/03</span></td>
+              <td>千里走单骑<span class="sub">Thousand-Mile Journey</span></td>
+              <td>DLC 2 开百里<span class="sub">DLC 3（2023/12）扩万里</span></td>
+              <td class="num">10,000 里</td>
+              <td>10 里一营地、路径分叉、2–5 分钟极短关卡</td>
+              <td>马蹄金商店、500 级上限、8 星装备与恩宠</td>
+            </tr>
+            <tr>
+              <td class="name">浪人崛起<span class="sub">2024/03/22</span></td>
+              <td>暗夜难度 / 徒党任务<span class="sub">Midnight &amp; Ally Missions</span></td>
+              <td>本体解锁<span class="sub">1.05（2024/05）免费扩充</span></td>
+              <td class="num">10 任务 + 地图重置</td>
+              <td>无独立爬塔；大世界治安重置 + 高难车轮战任务</td>
+              <td>极品装备、新套装、留魂录刷分</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 3<span class="sub">2026/02/06</span></td>
+              <td>修罗战场<span class="sub">Battlefield of Carnage</span></td>
+              <td>DLC 2《天草大乱》<span class="sub">2026/12/17</span></td>
+              <td class="num">100 层</td>
+              <td>开放区域每层 5 战域、拔战标杀阵将叠增益 + 层主</td>
+              <td>常世封装回归、神宝、修罗血玉石、战界恩惠</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small">注：《仁王 2》日版 2020 年 3 月 12 日、全球 3 月 13 日；《浪人崛起》PS5 版 2024 年 3 月 22 日、PC（Steam）版 2025 年 3 月 11 日；《仁王 3》PS5 与 Steam 同步于 2026 年 2 月 6 日发售，完全版含 Xbox 版定于 2027 年 1 月 28 日。</p>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section id="s2" class="content-section">
+      <h2><span class="no">02</span>拆解框架：终局关卡的五个零件</h2>
+
+      <p>单看名字，无间狱、次元迷宫、千里走单骑、修罗战场像是四个截然不同的模式。把包装剥掉，Team Ninja 所有爬塔型终局（浪人除外）都由同一套五个零件拼装而成：</p>
+
+      <ul>
+        <li><strong>空间底图</strong>：绝不从零建新大关卡，而是把本篇与 DLC 地图做切片、换敌群配置、改目标点。</li>
+        <li><strong>层前缓冲（Hub）</strong>：安全区，用来整理构筑、花局外货币、触发「封装/加护/养怪」这类跨层机制。</li>
+        <li><strong>风险—收益子环节</strong>：打 Boss 前的「可选项」，决定探索有没有意义，以及老手能不能跳关。</li>
+        <li><strong>检验节点（Boss 战）</strong>：验证构筑输出与生存的硬闸口——单 Boss、同屏双 Boss、还是顺序连战。</li>
+        <li><strong>进度锚点与惩罚粒度</strong>：死了退回哪一步，直接决定玩家愿意承担多大风险。</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 2　六款作品在五个关卡零件上的结构对照</caption>
+          <thead>
+            <tr>
+              <th>作品</th>
+              <th>空间底图</th>
+              <th>层前缓冲</th>
+              <th>层前子环节</th>
+              <th>检验节点形态</th>
+              <th>进度锚点与失败代价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">仁王 1</td>
+              <td>12 张主线切片（固定捷径开启）</td>
+              <td>彼岸神社（常世封装）</td>
+              <td>坐 4 艘船清 4 条 Boss 减益</td>
+              <td>单 Boss；108 层及 110 起每逢整十双 Boss 同屏</td>
+              <td>每层可退；封装未退出且死亡丢失装备</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 2</td>
+              <td>约 32 张主线/DLC 地图池轮换</td>
+              <td>彼岸（小野篁琉璃商店）</td>
+              <td>单图找 4 只木灵换 4 项增益</td>
+              <td>108 层单 Boss；深处 11–20 二连战、21–30 三连战</td>
+              <td>108 层逐层存；深处每 5 层一组存档</td>
+            </tr>
+            <tr>
+              <td class="name">FFO</td>
+              <td>主线场景切片 + 竞技场</td>
+              <td>暗黑水晶大厅（怪物养成）</td>
+              <td>多门自选裂隙，攒次元点数</td>
+              <td>每 3/5 层固定吉尔伽美什；百层起高难连战</td>
+              <td>失败扣次元点数，归零会重置怪物增益</td>
+            </tr>
+            <tr>
+              <td class="name">卧龙 1</td>
+              <td>极短遭遇战/小竞技场切片</td>
+              <td>每 10 里一座营地（马蹄金）</td>
+              <td>路径分叉选战域 + 熊猫休整</td>
+              <td>群战 / 入侵武将 / 连续 Boss 战</td>
+              <td>10 里一档；失败退回营地或耗马蹄金续关</td>
+            </tr>
+            <tr>
+              <td class="name">浪人崛起</td>
+              <td>开放世界三区域 + 任务场地</td>
+              <td>长屋 / 留魂录界面</td>
+              <td>无独立子环节；可调徒党搭档</td>
+              <td>多 Boss 车轮战与同屏混战（如「永夜」）</td>
+              <td>按任务或据点独立结算，几乎无回退惩罚</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 3</td>
+              <td>开放区域截取，每层 5 战域</td>
+              <td>神社直入 + 战界商人（常世封装）</td>
+              <td>侦查布局、拔战标杀阵将换战界恩惠</td>
+              <td>单层收底楼层首领；20 层起高压诅咒与随机化</td>
+              <td>通关当前层存进度；未通关中途退出须重打本层</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="terms">
+        <span class="n-t">关键观察</span>
+        五个零件里，<b>层前子环节</b>和<b>惩罚粒度</b>最容易被低估。团队做终局时常把精力全花在 Boss 数值上，但玩家 70% 的实际游戏时间耗在「进 Boss 门之前」——如果前戏变成无聊打卡，整套终局就会立刻变成「隐身猫步跑酷器」。
+      </div>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section id="s3" class="content-section">
+      <h2><span class="no">03</span>六款作品终局演进档案（2017–2026）</h2>
+
+      <p>以下严格按照本体发售时间逐代拆解，重点看每一代「怎么拼关卡」「实际有多少东西」「哪些设计后来留下来了，哪些被砍掉了」。</p>
+
+      <article class="case c-nioh">
+        <div class="case-top">
+          <span class="case-badge">初代原型 · 负反馈驱动</span>
+          <span class="case-number">作品 01 / 06</span>
+        </div>
+        <h3>《仁王》（2017）—— 无间狱（The Abyss）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>本体 2017 年 2 月 7 日发售；DLC 3《元和偃武》2017 年 9 月 26 日上线无间狱</dd>
+          <dt>解锁门槛</dt><dd>按周目严格分段：一周目 1–5 层、三周目 6–10 层、四周目 11–20 层、进五周目 21–30 层；<strong>必须通关五周目「仁王之道」才能解锁 31–999 层</strong></dd>
+          <dt>关卡组织</dt><dd>每层固定 6 块空间：安全区「彼岸」+ 红/蓝/黄/白 4 艘船通往 4 个「无间异境」+ 最终 Boss 房「熔炉」。异境从 12 张主线地图模板中抽取（3/4 为找木灵，1/4 为清怪竞技场），清完一块解除 Boss 的一条强力减益</dd>
+          <dt>内容量</dt><dd>总计 999 层；前 107 层以单 Boss 为主，<strong>第 108 层（佛教百八烦恼彩蛋）及 110 层起每逢整十层</strong>强制双 Boss 同屏，第 999 层以丰臣秀赖 + 真田幸村收尾</dd>
+        </div>
+        <p><b>设计遗产：</b>发明了「彼岸 Hub + 层前支线 + 熔炉 Boss + 常世封装赌神宝」的整套语法。其中「常世封装」要求玩家带着未鉴定装备连续通 3–4 层再退出结算，把高风险与高回报绑在了一起。</p>
+        <p><b>核心缺陷：</b>第一，4 艘船是纯负反馈——不打就带着掉血、降防、招小怪等恶心 Debuff 打 Boss，导致中后期玩家每层都要先开透波（隐身）+ 猫步跑酷清船，体验极度机械；第二，12 张底图硬撑 999 层，100 层之后基本只剩数值与词条重复；第三，同屏双 Boss 在缺乏群战镜头与 AI 节拍约束的情况下，倒逼玩家转向「绝境 99 武器一刀秒」的极端逃课。</p>
+      </article>
+
+      <article class="case c-nioh">
+        <div class="case-top">
+          <span class="case-badge">公认标杆 · 正反馈压缩</span>
+          <span class="case-number">作品 02 / 06</span>
+        </div>
+        <h3>《仁王 2》（2020）—— 奈落狱与深处（The Underworld &amp; Depths）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>本体 2020 年 3 月 12 日（日）/ 13 日（全球）发售；DLC 3《太初武士秘史》2020 年 12 月 17 日上线奈落狱</dd>
+          <dt>解锁门槛</dt><dd><strong>进入五周目「仁王梦路」立刻开放全部 108 层</strong>，不必先打穿五周目；打通 108 层后解锁 30 层「深处」</dd>
+          <dt>关卡组织</dt><dd>把 4 艘船压缩成<strong>每层 1 张地图</strong>，里面藏 4 只不同帽色的木灵（红加攻、蓝减伤、黄回血、白召 NPC 助战），由「消减益」改为「拿增益」；高手可以 0 木灵直冲熔炉。前 108 层从约 32 张主线/DLC 地图池做固定手工配对；深处 30 层转为随机生成（1–5 层每日轮换，6–30 层入场随机），每 5 层设一组存档点</dd>
+          <dt>内容量</dt><dd>108 层固定单 Boss + 30 层随机深处，合计 138 层。深处按 10 层一档拉高检验强度：<strong>1–10 层单 Boss、11–20 层二连战、21–30 层三连战</strong>。18 种恩宠按「楼层数除以 3 取余」分三池定向掉落；深处追加独占恩宠（大山津见、志那都彦）；新增「冥府琉璃」在彼岸永久拉高掉落加值上限（至 +120）与神宝率</dd>
+        </div>
+        <p><b>为什么成为标杆：</b>每一刀都砍在初代的痛点上。把 999 层压到 108 + 30 层，底图池却从 12 张扩到约 32 张，地图重复率大幅下降；把 4 次读条坐船合成 1 张图，顺手把「不找就挨罚」改成「找了有甜头」；用「顺序三连战」替换「同屏双 Boss」，既保证了高难压迫感，又守住了单挑动作博弈的公平性。</p>
+        <p><b>仍存代价：</b>108 层作为深处的前置门槛，对只练一套构筑的速通玩家仍偏长（中后段容易一路跑图只打 Boss）；且由于 21–30 层三连战的 Boss 伤害极高，终局配装仍不可避免向「大山津见高减伤」等少数坦度模板收敛。</p>
+      </article>
+
+      <article class="case c-exp">
+        <div class="case-top">
+          <span class="case-badge">肉鸽转向 · 剧情融合</span>
+          <span class="case-number">作品 03 / 06</span>
+        </div>
+        <h3>《最终幻想起源：天堂的陌生人》（2022）—— 次元迷宫（Rift Labyrinth）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>本体 2022 年 3 月 18 日发售；DLC 2《次元迷茫者吉尔伽美什》2022 年 10 月 26 日上线次元迷宫；DLC 3《DIFFERENT FUTURE》2023 年 1 月 27 日扩展百层以上与 Lufenia 难度</dd>
+          <dt>解锁门槛</dt><dd>直接作为 DLC 2 主体玩法接入，无需打穿传统五周目；前 21 层本身就是 DLC 剧情推进线</dd>
+          <dt>关卡组织</dt><dd>放弃「一张大图 + 一只 Boss」的固定模板，改为<strong>暗黑水晶大厅 Hub + 多门肉鸽选关</strong>。每次进门打 1 局短时裂隙任务（波次生存、全灭杂兵、寻门、猎杀混沌怪、Boss 战），攒够「次元点数」即可升层；支持「连锁传送门」连续推进。大厅里可召唤仙人掌、冬贝利等系列怪物，喂养提升亲密度换全层被动增益</dd>
+          <dt>内容量</dt><dd>1–21 层为剧情与系统解锁段（每 3 层打一次吉尔伽美什，依次解锁青魔道士、装备合成等核心功能）；30 层为成就节点；<strong>100 层起切入 Lufenia 高压 AI 与多连战，职业等级上限开到 300 级</strong>；数值与词条有效缩放约在 200–300 层见顶，程序硬编码上限为 99,999 层</dd>
+        </div>
+        <p><b>实验价值：</b>Team Ninja 第一次把「终局爬塔」做成<strong>DLC 叙事与功能解锁的主干道</strong>，而不是通关后附赠的孤岛。短时多目标裂隙让单局颗粒度大幅缩小，大厅养怪则提供了非常讨喜的局外养成正反馈。</p>
+        <p><b>主要问题：</b>失败会大幅扣除次元点数，一旦点数清零会损失辛辛苦苦养起来的怪物增益，惩罚偏重；同时 100 层以后敌人伤害与抗性膨胀极快，构筑高度依赖骑士 400% 无敌、圣骑士 400% 免异常或无限光明使者循环，动作立回让位于极致词条工程。</p>
+      </article>
+
+      <article class="case c-exp">
+        <div class="case-top">
+          <span class="case-badge">极短切片 · 路径规划</span>
+          <span class="case-number">作品 04 / 06</span>
+        </div>
+        <h3>《卧龙：苍天陨落》（2023）—— 千里走单骑（Thousand-Mile Journey）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>本体 2023 年 3 月 3 日发售；DLC 2《称霸江东》2023 年 9 月 27 日开放 1–100 里；DLC 3《风起荆襄》与 Ver. 1.300 补丁（2023 年 12 月 12 日）扩展至 1,000 里里程碑与 10,000 里上限</dd>
+          <dt>解锁门槛</dt><dd>按周目分段开放：三周目「飞龙之道」开 1–20 里，四周目「升龙之道」开至 100 里，五周目「龙王之道」开至 1,000 里及后续万里</dd>
+          <dt>关卡组织</dt><dd>彻底放弃探索大图，改用<strong>类肉鸽路径图</strong>：每 10 里为一段、设一座安全营地，玩家在分叉路线上挑选下一里任务类型（据点清剿、入侵武将、群雄连战、五行战域、熊猫休整点）。龙愈之壶在 10 里内跨关消耗，途中叠加本轮临时「恩惠」；通关攒「马蹄金」回营地永久兑换等级上限（至 500 级）与武技定制</dd>
+          <dt>内容量</dt><dd>DLC 2 时期以 100 里为满档（解锁 8 星装备高掉落）；DLC 3 后形成三档目标——100 里起步线、<strong>1,000 里核心毕业线（含伏羲恩宠等节点奖励）</strong>、10,000 里极限耐力线，并允许手动叠加 +1/+2/+3 额外难度倍率</dd>
+        </div>
+        <p><b>实验价值：</b>把单局战斗压缩到 <strong>2–5 分钟</strong>，极度适配碎片时间；「10 里一营地 + 血瓶续航 + 分叉路线」让终局有了类似《杀戮尖塔》的轻量策略感，且从三周目就能提前进场，不再逼玩家干熬到五周目。</p>
+        <p><b>主要问题：</b>地图切得太碎，完全丧失了《仁王》探索寻路的节奏缓冲；场景池与任务模板种类有限（核心就 5 类），超过 100 里后极易感到复读；10,000 里上限远超构筑变化所能支撑的长度，绝大多数玩家在 100–1,000 里区间即流失。</p>
+      </article>
+
+      <article class="case c-open">
+        <div class="case-top">
+          <span class="case-badge">轻量分支 · 无独立爬塔</span>
+          <span class="case-number">作品 05 / 06</span>
+        </div>
+        <h3>《浪人崛起》（2024）—— 暗夜难度与徒党任务（Midnight &amp; Ally Missions）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>PS5 版 2024 年 3 月 22 日发售，PC（Steam）版 2025 年 3 月 11 日发售；<strong>没有推出付费 DLC</strong>，2024 年 5 月 23 日 Ver. 1.05 免费更新补强终局内容</dd>
+          <dt>解锁门槛</dt><dd>通关主线即解锁最高难度「暗夜」，可在旗帜处与普通难度随时切换，无需重开周目</dd>
+          <dt>关卡组织</dt><dd>彻底不做独立地牢，改用双轨轻量复用：一是<strong>开放世界治安重置</strong>，横滨、江户、京都三张大地图的治安恶化据点可反复刷新，刷取最高品质「极品」装备；二是通过「留魂录」开放独立高难 Boss 车轮战容器——<strong>徒党任务</strong>，另有道场单挑冲分</dd>
+          <dt>内容量</dt><dd>大世界三区域据点重置 + <strong>10 个暗夜徒党任务</strong>（含 1.05 更新追加的 5 个任务与最高难车轮战「永夜」），同步解锁新套装词条（如猛虎、奇龙）与任务等级同步选项</dd>
+        </div>
+        <p><b>设计意义：</b>证明了 Team Ninja 并非只有「买三部 DLC + 爬塔」一种解法。在没有季票预算的开放世界买断制项目里，靠「大世界据点翻新 + 10 场精选车轮战」用极低成本兜住了通关后 20–40 小时的核心战斗体验。</p>
+        <p><b>结构天花板：</b>少了层数递进、专属局外货币和定向刷宝漏斗，暗夜据点很快会变成单调刷极品词条，而「永夜」的多名历史名将连续同屏混战又一次暴露了群战镜头与硬直压制的老毛病，长线留存显著短于《仁王》系列。</p>
+      </article>
+
+      <article class="case c-open">
+        <div class="case-top">
+          <span class="case-badge">最新形态 · 开放区域切片</span>
+          <span class="case-number">作品 06 / 06</span>
+        </div>
+        <h3>《仁王 3》（2026）—— 修罗战场（Battlefield of Carnage）</h3>
+        <div class="kv">
+          <dt>关键时点</dt><dd>本体 2026 年 2 月 6 日发售（PS5 / PC）；DLC 1《庆安地狱变》2026 年 8 月 19 日上线；DLC 2《天草大乱》2026 年 12 月 17 日上线「修罗战场」（随后发布 Ver. 3.00.02 / 3.01.01 修正）</dd>
+          <dt>解锁门槛</dt><dd>完成 DLC 2 奇谭任务即可从神社进入，<strong>一周目就能提前打前几层</strong>；推进至 5 层之后须拥有两部 DLC（或季票），后半段需配合三周目「顿悟之旅」与四周目「仁王之旅」的装备养成</dd>
+          <dt>关卡组织</dt><dd>将本作「开放区域 + 武士/忍者双风格」基因直接嵌进爬塔：<strong>每层划分为 5 个战域</strong>，截取开放地图区域布置战标（据点军旗）与守关「阵将」。玩家可先侦查头目与当层强化，自定攻略顺序，夺取战标、击杀阵将叠加仅当层生效的「战界恩惠」并赚取「修罗血玉石」，最后挑战楼层首领。<strong>常世封装回归</strong>，与神宝、百境百怪绘卷联动</dd>
+          <dt>内容量</dt><dd>总计 <strong>100 层</strong>。开发团队按单层完整探索 45–60 分钟体量设计；<strong>第 20 层是明确拐点</strong>，开始大面积引入「仁王咒」等深层高压机制，且后续楼层敌人与场景逐步转为随机生成。未通关当前层中途退出需重打该层</dd>
+        </div>
+        <p><b>向前迈出的一步：</b>一是彻底打破「先打完四五个周目才能碰终局」的陈规，让中度玩家在一周目就能尝到爬塔甜头；二是把《仁王 2》单张线性切片升级成了 5 战域微型沙盒，让「先打哪个阵将、拿哪条战界恩惠、要不要直奔层主」成为真正的战术决策；三是仅用两部 DLC 就收拢了四套周目与终局系统，节奏比前两作三部 DLC 更紧凑。</p>
+        <p><b>首月暴露的新矛盾（截至 2026 年 12 月底）：</b>第一，单层 5 战域加上中途退出重打的规则，让单局时间成本骤增，如果玩家只想刷半小时，心理负担远重于《仁王 2》和《卧龙》；第二，高层与深层 Boss 及阵将的<strong>削精压制性能极强</strong>，常规近战防御换血极易被瞬间打空精力，首月社区已迅速出现向「背身高频削精（如旋棍咬龙破）、永续混沌、远程/绝境逃课」集中的趋势——这和初代无间狱的数值挤兑问题如出一辙。</p>
+      </article>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section id="s4" class="content-section">
+      <h2><span class="no">04</span>内容量对比：标称层数、有效内容与单局节奏</h2>
+
+      <p>评估终局内容量，不能只看营销页上的最大层数。策划需要把内容量拆成三个完全不同的指标：<strong>标称上限</strong>（程序允许爬到的最大数字）、<strong>有效里程碑</strong>（仍有新机制、新掉落池或新 Boss 规则解锁的区间）、<strong>单局耗时</strong>（完成一次最小结算循环的时间）。</p>
+
+      <h3>单局最小结算时长对比（分钟，中游构筑常规推进）</h3>
+      <div class="chart">
+        <div class="bar-row">
+          <div class="b-label">卧龙 1 · 单里战域<span>极短肉鸽切片</span></div>
+          <div class="track"><div class="fill" style="width:7.5%"></div></div>
+          <div class="b-val">2–5 分钟</div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">FFO · 单次裂隙<span>攒点数升层</span></div>
+          <div class="track"><div class="fill" style="width:13.3%"></div></div>
+          <div class="b-val">3–8 分钟</div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">仁王 2 · 奈落狱单层<span>找 1–4 木灵 + Boss</span></div>
+          <div class="track"><div class="fill" style="width:25%"></div></div>
+          <div class="b-val">8–15 分钟</div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">浪人崛起 · 暗夜徒党<span>高难车轮战任务</span></div>
+          <div class="track"><div class="fill" style="width:25%"></div></div>
+          <div class="b-val">8–15 分钟</div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">仁王 1 · 无间狱单层<span>清 4 船 + 熔炉（非隐身）</span></div>
+          <div class="track"><div class="fill" style="width:41.7%"></div></div>
+          <div class="b-val">15–25 分钟</div>
+        </div>
+        <div class="bar-row">
+          <div class="b-label">仁王 3 · 修罗战场单层<span>5 战域完整探索（官方口径）</span></div>
+          <div class="track"><div class="fill alt" style="width:100%"></div></div>
+          <div class="b-val">45–60 分钟</div>
+        </div>
+      </div>
+      <p class="small">条形长度按各作单局耗时区间上限等比例绘制（最大值取 60 分钟）。《仁王 3》45–60 分钟为官方公布的单层完整探索设计体量；其余五作为中游构筑常规清图（非极限隐身跑酷）的玩家实测估算区间。</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 3　六款作品内容量拆解：标称上限 vs 有效区间 vs 资产复用底池</caption>
+          <thead>
+            <tr>
+              <th>作品</th>
+              <th class="num">标称上限</th>
+              <th>有效机制/掉落终点</th>
+              <th>复用底图规模</th>
+              <th class="num">完整毕业耗时</th>
+              <th>重复疲劳拐点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">仁王 1</td>
+              <td class="num">999 层</td>
+              <td>30 层开全池 / 108 层彩蛋双 Boss</td>
+              <td>12 张主线切片</td>
+              <td class="num">150–300h <span class="badge b-plain">估</span></td>
+              <td>约 50–100 层后进入纯数值循环</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 2</td>
+              <td class="num">138 层</td>
+              <td>108 层通关 + 30 层深处三连战</td>
+              <td>约 32 张主线/DLC 地图</td>
+              <td class="num">80–150h <span class="badge b-plain">估</span></td>
+              <td>108 层中段略平，深处 11/21 层再拉高</td>
+            </tr>
+            <tr>
+              <td class="name">FFO</td>
+              <td class="num">99,999 层</td>
+              <td>21 剧情 / 30 成就 / 100 开 Lufenia / 约 200–300 缩放见顶</td>
+              <td>本篇主线场景 + 竞技场</td>
+              <td class="num">60–120h <span class="badge b-plain">估</span></td>
+              <td>100 层后转向极限词条数值博弈</td>
+            </tr>
+            <tr>
+              <td class="name">卧龙 1</td>
+              <td class="num">10,000 里</td>
+              <td>100 里（8 星）/ 1,000 里（终极节点）</td>
+              <td>5 类微缩遭遇战模板</td>
+              <td class="num">50–150h <span class="badge b-plain">估</span></td>
+              <td>100 里后地图模板迅速复读</td>
+            </tr>
+            <tr>
+              <td class="name">浪人崛起</td>
+              <td class="num">10 任务+重置</td>
+              <td>全暗夜徒党（含永夜）+ 治安清剿</td>
+              <td>3 张开放大地图 + 任务场</td>
+              <td class="num">20–40h <span class="badge b-plain">估</span></td>
+              <td>无阶梯纵深，全通徒党即告段落</td>
+            </tr>
+            <tr>
+              <td class="name">仁王 3</td>
+              <td class="num">100 层</td>
+              <td>5 层起步 / 20 层仁王咒拐点 / 100 层封顶</td>
+              <td>开放世界多战域动态截取</td>
+              <td class="num">70–120h <span class="badge b-plain">估</span></td>
+              <td>尚在首月；单层长耗时与削精压力是主要变量</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>把表 3 压缩成一句话：<strong>标称层数可以靠改一个整数常数翻 100 倍，但「有效毕业时长」几乎锁死在 60–150 小时这个带状区间里。</strong>超过 150 小时后，除了极少数冲榜和全构筑收集玩家，再多的层数都只会放大素材池见底的观感。</p>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section id="s5" class="content-section">
+      <h2><span class="no">05</span>九年演进的四条结构性变化</h2>
+
+      <p>按 2017 → 2026 的时间轴拉通看，Team Ninja 在终局设计上并不是东一榔头西一棒子，而是有四条非常清晰的主线迭代。</p>
+
+      <h3>1）进场门槛一路前移，从「通关五周目」到「一周目尝鲜」</h3>
+      <p>《仁王 1》把 31–999 层锁在五周目通关之后，意味着普通玩家买了三部 DLC，打完 80 小时主线仍碰不到真正的无间狱。《仁王 2》改成进五周目立刻全开；《FFO》直接把前 21 层做成 DLC 2 的主线；《卧龙》三周目开 1–20 里分段解锁；到了《仁王 3》，一周目做完 DLC 2 奇谭就能进修罗战场打前几层。<strong>门槛逐代前移的结果很直接：终局循环不再只服务于通关多周目的少数核心玩家，刚买 DLC 的中度玩家也能更快触达。</strong></p>
+
+      <h3>2）层前探索从「消惩罚」升级为「攒收益」和「做路由」</h3>
+      <p>把减益改增益，是九年里效果最直接的一次改动。初代 4 艘船是典型的负强化：不打就背着 4 条减益打 Boss，玩家自然会用猫步隐身把探索压缩成零交互跑酷。《仁王 2》改成「0 木灵也能打，找木灵白拿攻防回血」，顺手把玩家分成两条舒适通道——老手速通直奔熔炉，卡关玩家靠探索换容错。《卧龙》进一步把每一步变成路线选择，《仁王 3》则把每层扩成 5 个战域，让玩家按自己构筑的强弱决定先清哪位阵将、拿哪条战界恩惠。</p>
+
+      <h3>3）高压验证从「同屏双 Boss」转向「顺序连战」</h3>
+      <p>动作游戏做终局最省事的加难方式，就是把两只单挑 Boss 塞进同一个房间（仁王 1 双 Boss、浪人「永夜」混战）。但动作系统的锁敌镜头、体力回复窗口和招式前摇都是按 1v1 调出来的，两只 Boss 技能一旦错拍叠加，玩家除了依赖无敌帧或远程秒杀，很难有公平解法。《仁王 2》深处改用「顺序二连战 / 三连战」，不破坏 1v1 镜头博弈，而是考<strong>续航、稳定度与跨形态构筑适应力</strong>——一个打人形强的构筑，下一场撞上大型妖怪怎么处理？这考的是完整构筑，而不是单一招式复读。</p>
+
+      <h3>4）掉落生态从「纯赌随机」走向「定向保底 + 局外永久沉淀」</h3>
+      <p>纯随机刷宝的致命伤是「白打一晚上零提升」。初代只有高风险的常世封装；《仁王 2》同时引入了<strong>3 层模定向恩宠池</strong>（想要哪套去哪层刷）与<strong>冥府琉璃</strong>（哪怕这把没掉毕业装，捡的琉璃也能永久抬高全账号掉落加值）；《FFO》用大厅怪物喂养和装备融合兜底；《卧龙》用马蹄金商店保底换等级上限与武技；《仁王 3》把常世封装拉回来的同时，保留了修罗血玉石兑换与战界恩惠。凡是口碑稳的终局，背后都有「随机惊喜 + 确定性保底」双轨并跑。</p>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section id="s6" class="content-section">
+      <h2><span class="no">06</span>给关卡与系统策划的六条可复用经验</h2>
+
+      <p>如果你的团队正在给一款动作游戏、刷宝 RPG 或肉鸽动作项目设计终局模式，下面六条结论可以直接写进设计评审清单：</p>
+
+      <ol class="mis">
+        <li><b>把终局拆成「尝鲜线 / 毕业线 / 极限线」三档，别用无上限数字糊弄目标感。</b>参照《仁王 2》的 108 + 30 或《FFO》的 21 / 30 / 100：第一档让通关一周目或刚买 DLC 的玩家 10 小时内摸到核心爽点；第二档承接 60–100 小时的完整构筑毕业；第三档留给 5% 顶配玩家做随机高压检验。有效数值缩放一旦见顶，多写两个零只会制造空洞感。</li>
+        <li><b>层前玩法必须做成「可跳过的正反馈」，绝不做「必清的负惩罚」。</b>永远允许熟练玩家跳过前戏直接推门打 Boss，同时保证卡关玩家花 5–10 分钟清据点/找木灵/杀阵将，就能实打实换到攻防增益或削弱 Boss 血量。这样一套关卡就能同时适配速通党和开荒党，不用拆两套难度。</li>
+        <li><b>单局时长必须与惩罚粒度严格匹配。</b>《卧龙》单里 2–5 分钟，10 里一档退回营地完全可接受；《仁王 2》单层 10 分钟，深处 5 层一档刚好拉满紧张感；《仁王 3》把单层放大到 45–60 分钟、又规定中途退出重打本层，一旦玩家在第 45 分钟临时有事或暴毙，挫败感会成倍放大。单局越长，中期检查点就必须越细。</li>
+        <li><b>做高难 Boss 检验，优先选「顺序连战 + 道具续航压缩」，慎用「多 Boss 同屏」。</b>除非项目专门为群战重写了广角镜头、AI 进攻排班（类似《鬼泣》屏幕外降攻频率）与受击无敌保护，否则把两只单挑 Boss 塞同屏，几乎必然把动作博弈逼成纯数值逃课。</li>
+        <li><b>每一局哪怕没掉毕业装，也要给玩家留下「确定性沉淀」。</b>把终局奖励拆成两半：随机大头给惊喜（神宝/混沌词条/极品装备），同时配套定向池（类似 3 层模轮换）和跨局硬通货（类似冥府琉璃、马蹄金、修罗血玉石），让「刷完这一把距离毕业近了一步」永远可见。</li>
+        <li><b>终局不能锁在 100 小时之后，更不能让后期数值杀光底层动作规则。</b>终局提前到一周目末或中周目开放（如《仁王 3》《卧龙》），能显著拉高内容触达率；但高层加难时务必守住核心动作交互底线——一旦 Boss 削精或一击伤害高到让防御、弹反、立回全部失效（初代无间狱、FFO 百层后、仁王 3 首月高层削精争议），动作策划前面两年打磨的招式表就会在终局彻底报废。</li>
+      </ol>
+    </section>
+
+    <!-- ================= 07 ================= -->
+    <section id="s7" class="content-section">
+      <h2><span class="no">07</span>三个容易抄错的坑，与不同体量团队的落地边界</h2>
+
+      <p>Team Ninja 的终局之所以能跑通，有一个很容易被忽略的前提：<strong>它有极厚的底层战斗资产做地基</strong>——十几类武器、多架势/双风格切换、妖怪技/忍术/阴阳术/奇术，以及高度自由的套装词条系统。离开这套地基去照抄外壳，最容易踩进三个坑：</p>
+
+      <ul>
+        <li><strong>坑一：抄了「999 层 / 万里」外壳，但构筑维度不够。</strong>如果一款动作游戏只有 2–3 把武器、装备只有纯攻防数值，爬到第 15 层玩家就已经打完所有变化，后面全是换皮坐牢。</li>
+        <li><strong>坑二：抄了《浪人崛起》大地图重置，却没有阶段目标。</strong>开放世界重置据点开发成本极低，但缺乏「第 X 层解锁新东西」的阶梯牵引，玩家刷够一套词条后会在一周内断崖流失。</li>
+        <li><strong>坑三：把「单层内容做厚」误当成「体验更好」。</strong>《仁王 3》把开放区域塞进单层爬塔是大胆尝试，但 5 战域把单局拉到接近 1 小时，对中小团队而言不仅调试与 Bug 风险飙升（如 3.01.01 紧急修复的战标穿地、联机 20 层卡进度），还会提高玩家每次点「进入终局」的启动心理门槛。</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption>表 4　不同产品形态下，对 Team Ninja 终局方案的借鉴边界</caption>
+          <thead>
+            <tr>
+              <th>产品类型</th>
+              <th>最值得参考的样本</th>
+              <th>优先复用的设计</th>
+              <th>明确不要抄的部分</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">买断制动作游戏<span class="sub">无长线 DLC 预算</span></td>
+              <td>浪人崛起（暗夜 + 徒党）</td>
+              <td>二周目高难据点覆写 + 10 场精选车轮战 + 随时切难度</td>
+              <td>不要硬撑百层随机地牢，素材不够反而拉低尾声口碑</td>
+            </tr>
+            <tr>
+              <td class="name">刷宝动作 RPG<span class="sub">规划 2–3 部 DLC</span></td>
+              <td>仁王 2（奈落狱 + 深处）</td>
+              <td>30+ 底图切片、可跳过找 Buff、3 层模定向掉落、琉璃保底、顺序连战</td>
+              <td>不要把进场门槛锁在五周目通关后；可借鉴仁王 3 提前开放前段</td>
+            </tr>
+            <tr>
+              <td class="name">轻量肉鸽 / 服务型动作<span class="sub">偏碎片化单局</span></td>
+              <td>卧龙 1 + FFO 混合</td>
+              <td>3–8 分钟短局、路径分叉、10 关一营地、大厅局外养成</td>
+              <td>不要写万层/十万层虚高上限；按赛季更新 50–100 层有效池更稳</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 08 ================= -->
+    <section id="s8" class="content-section">
+      <h2><span class="no">08</span>参考资料与口径说明</h2>
+
+      <ol class="sources">
+        <li>Wikipedia，《Nioh》（发售日期、DLC 3《Bloodshed's End》信息）。<a href="https://en.wikipedia.org/wiki/Nioh" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+        <li>Nioh Wiki（Fandom），《The Abyss》（999 层解锁门槛、彼岸/四船/12 张底图/双 Boss 规则）。<a href="https://nioh.fandom.com/wiki/The_Abyss" target="_blank" rel="noopener noreferrer">nioh.fandom.com</a></li>
+        <li>Wikipedia，《Nioh 2》（发售日期与 DLC 3《The First Samurai》信息）。<a href="https://en.wikipedia.org/wiki/Nioh_2" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+        <li>Nioh 2 Wiki（Fextralife），《The Underworld》（108 层固定池、3 层模恩宠轮换、30 层深处与二/三连战规则）。<a href="https://nioh2.wiki.fextralife.com/The+Underworld" target="_blank" rel="noopener noreferrer">nioh2.wiki.fextralife.com</a></li>
+        <li>Wikipedia，《Stranger of Paradise: Final Fantasy Origin》（本体与 DLC 2/3 发售时点）。<a href="https://en.wikipedia.org/wiki/Stranger_of_Paradise:_Final_Fantasy_Origin" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+        <li>Stranger of Paradise Wiki（Fextralife），《Wanderer of the Rift》（次元迷宫机制、大厅养成与层数推进）。<a href="https://strangerofparadise.wiki.fextralife.com/Wanderer+of+the+Rift" target="_blank" rel="noopener noreferrer">strangerofparadise.wiki.fextralife.com</a></li>
+        <li>Wikipedia，《Wo Long: Fallen Dynasty》（发售日期与三部 DLC 发行记录）。<a href="https://en.wikipedia.org/wiki/Wo_Long:_Fallen_Dynasty" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a></li>
+        <li>Team NINJA 官网，《Wo Long: Fallen Dynasty》（千里走单骑与 Ver. 1.300 更新公告）。<a href="https://teamninja-studio.com/wolong/" target="_blank" rel="noopener noreferrer">teamninja-studio.com</a></li>
+        <li>Wikipedia，《Rise of the Ronin》与 Team NINJA 官网（PS5 / PC 发售日、暗夜难度与 Ver. 1.05 徒党任务更新）。<a href="https://en.wikipedia.org/wiki/Rise_of_the_Ronin" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a>　<a href="https://teamninja-studio.com/ronin/" target="_blank" rel="noopener noreferrer">teamninja-studio.com</a></li>
+        <li>Wikipedia，《Nioh 3》与 Team NINJA 官网（2026 年 2 月发售、DLC 1《庆安地狱变》、DLC 2《天草大乱》「修罗战场」100 层及 Ver. 3.00.02 / 3.01.01 补丁日志）。<a href="https://en.wikipedia.org/wiki/Nioh_3" target="_blank" rel="noopener noreferrer">en.wikipedia.org</a>　<a href="https://teamninja-studio.com/nioh3/" target="_blank" rel="noopener noreferrer">teamninja-studio.com</a></li>
+      </ol>
+
+      <div class="note" style="margin-top:26px">
+        <span class="n-t">口径与免责声明</span>
+        本文内容整理截至 <b>2026 年 12 月</b>。各作品发售日期、DLC 上线节点、楼层/里数上限及解锁规则来自官方公告、补丁日志与社区维基；表 3 的「完整毕业耗时」及第 04 节条形图中前五作的「单局耗时」为基于中游毕业构筑常规清图节奏的经验估算（不含极限隐身跑酷与多人速刷），《仁王 3》单层 45–60 分钟为官方披露设计体量。第 05–07 节的演进归纳、设计经验与团队落地边界属于行业分析判断；《仁王 3》DLC 2《天草大乱》刚于 2026 年 12 月 17 日推出，其修罗战场数值与削精平衡可能随后续热修调整。
+      </div>
+
+    </section>
+
+    <footer class="foot">
+      <p>喜欢本项目？<a href="https://github.com/action-game-design/game-industry-handbook">点个 Star</a> 吧！</p>
+      <p>Copyright © 2017-2026 设计者笔记. All rights reserved.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > .content-section'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.rail nav a[data-section]'));
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var percent = document.getElementById('readingPercent');
+  var fill = document.getElementById('readingFill');
+  var position = document.getElementById('readingPosition');
+  var casePosition = document.getElementById('casePosition');
+  var bar = document.getElementById('readingBar');
+  var topFill = document.getElementById('topFill');
+  var scheduled = false;
+
+  function updateReading(){
+    scheduled = false;
+    var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var progress = max ? Math.min(100, Math.max(0, 100 * window.scrollY / max)) : 100;
+    var rounded = Math.round(progress);
+    if (percent) percent.textContent = rounded + '%';
+    if (fill) fill.style.width = progress + '%';
+    if (topFill) topFill.style.width = progress + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(rounded));
+
+    var threshold = Math.min(200, window.innerHeight * 0.23);
+    var index = 0;
+    sections.forEach(function(section, i){
+      if (section.getBoundingClientRect().top <= threshold) index = i;
+    });
+    if (max - window.scrollY < 3) index = sections.length - 1;
+
+    navLinks.forEach(function(link, i){
+      link.classList.toggle('active', i === index);
+      link.classList.toggle('visited', i < index);
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (position && navLinks[index]) position.textContent = navLinks[index].dataset.label;
+
+    var activeCase = null;
+    cases.forEach(function(c){ if (c.getBoundingClientRect().top <= threshold) activeCase = c; });
+    if (casePosition){
+      casePosition.hidden = !activeCase;
+      if (activeCase){
+        var n = cases.indexOf(activeCase) + 1;
+        casePosition.textContent = '作品 ' + String(n).padStart(2, '0') + ' / ' + cases.length + ' · ' + activeCase.querySelector('h3').textContent;
+      }
+    }
+  }
+
+  function requestUpdate(){
+    if (!scheduled){ scheduled = true; requestAnimationFrame(updateReading); }
+  }
+
+  window.addEventListener('scroll', requestUpdate, {passive: true});
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('load', requestUpdate);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestUpdate);
+  updateReading();
+})();
+</script>
+</body>
+</html>
